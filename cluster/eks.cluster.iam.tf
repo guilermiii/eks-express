@@ -1,4 +1,4 @@
-# definindo a role com a permisao
+# Definindo as roles e permisoes a nivel do cluster
 resource "aws_iam_role" "eks_cluster" {
   name = "eks-express-cluster-role"
   assume_role_policy = jsonencode({

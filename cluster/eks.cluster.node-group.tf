@@ -1,3 +1,4 @@
+# especificacao das máquinas, sitema operacionaal e do auto scaling group
 resource "aws_eks_node_group" "this" {
   cluster_name    = aws_eks_cluster.this.name
   node_group_name = "eks-express-node-group"

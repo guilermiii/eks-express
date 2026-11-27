@@ -11,8 +11,8 @@ resource "aws_eks_access_policy_association" "admin_user" {
   cluster_name  = aws_eks_cluster.this.name
   policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
   principal_arn = "arn:aws:iam::034797416371:user/admin"
-# resolve o race condition
-  depends_on = [ aws_eks_access_entry.admin_user ]
+  # resolve o race condition
+  depends_on = [aws_eks_access_entry.admin_user]
 
   # Aqui é possivel passar a nivel de namespace dentro de um cluster.     
   access_scope {

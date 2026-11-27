@@ -1,3 +1,4 @@
+# utilizando do bloco data para recuperar valores de VPC
 data "aws_subnets" "private" {
   filter {
     name   = "map-public-ip-on-launch"

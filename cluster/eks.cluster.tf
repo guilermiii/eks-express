@@ -1,6 +1,7 @@
+# definicão do cluster 
 resource "aws_eks_cluster" "this" {
   name     = "eks-express-cluster"
-  version  = "1.35"
+  version  = "1.35" # Manter e atualizar antes do prazo final
   role_arn = aws_iam_role.eks_cluster.arn
   enabled_cluster_log_types = [
     "api",
@@ -20,7 +21,8 @@ resource "aws_eks_cluster" "this" {
 
   # esse parametro garante que em uma operacao de delete, ele nao apague
   # a policy antes do cluster, estamos criando a dependencia.
-  # isso tem que estar configurado desde o dia 1.
+  # isso tem que estar configurado desde o dia 1. o depends on pode ser usado tambem
+  # para problemas com race condition
   # Ensure that IAM Role permissions are created before and deleted
   # after EKS Cluster handling. Otherwise, EKS will not be able to
   # properly delete EKS managed EC2 infrastructure such as Security Groups.

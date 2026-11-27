@@ -1,3 +1,4 @@
+# definindo as permisões basicas necessárias a nivel do node group
 resource "aws_iam_role" "eks_cluster_node_group" {
   name = "eks-express-node-group"
 
