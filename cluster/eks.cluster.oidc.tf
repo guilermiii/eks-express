@@ -7,7 +7,7 @@ resource "aws_iam_openid_connect_provider" "kubernetes" {
     "sts.amazonaws.com",
   ]
 }
-
+# habilitando CSI
 resource "aws_iam_role" "container_storage_interface" {
   name = "AmazonEKS_EFS_CSI_DriverRole"
   assume_role_policy = jsonencode({

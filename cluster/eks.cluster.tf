@@ -1,9 +1,10 @@
 # definicão do cluster 
+# Casca do cluster, tudo que não envolve necessariamente especificacao do cluster.
 resource "aws_eks_cluster" "this" {
   name     = "eks-express-cluster"
   version  = "1.35" # Manter e atualizar antes do prazo final
   role_arn = aws_iam_role.eks_cluster.arn
-  enabled_cluster_log_types = [
+  enabled_cluster_log_types = [ # habilitando logs
     "api",
     "audit",
     "authenticator",
