@@ -1,4 +1,4 @@
-# utilizando do bloco data para recuperar valores de VPC
+# utilizando do bloco data para recuperar valores da VPC
 data "aws_vpc" "this" {
   filter {
     name   = "tag:Project"

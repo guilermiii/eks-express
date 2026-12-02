@@ -13,8 +13,10 @@ resource "aws_eks_cluster" "this" {
   ]
   # configuracoes de autenticacao do kubectl -> Via API E/OU ConfigMap
   access_config {
-    authentication_mode = "API_AND_CONFIG_MAP"
+    authentication_mode                         = "API_AND_CONFIG_MAP"
+    bootstrap_cluster_creator_admin_permissions = true
   }
+
 
   vpc_config {
     subnet_ids = data.aws_subnets.private.ids
