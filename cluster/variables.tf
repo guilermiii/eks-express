@@ -20,6 +20,14 @@ variable "remote_backend" {
   description = "back-end remoto"
 }
 
+variable "cloudflare" {
+  type = object({
+    api_token = string
+    email     = string
+    domain    = string
+  })
+}
+
 variable "admin_principal_arn" {
   type        = string
   description = "ARN do usuario/role IAM com acesso de administrador ao cluster"

@@ -35,16 +35,13 @@ kind: Ingress
 metadata:
   name: eks-express-ingress
   annotations:
-    alb.ingress.kubernetes.io/load-balancer-name: eks-express-ingress
-    alb.ingress.kubernetes.io/scheme: internet-facing
-    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS": 443}]'
-    external-dns.alpha.kubernetes.io/hostname: eks.devopsnanuvem.com
-    alb.ingress.kubernetes.io/wafv2-acl-arn: arn:aws:wafv2:us-east-1:654654554686:regional/webacl/waf-eks-express-webacl/44e2e174-c0c7-4ec1-ac4e-13eacecc6c3a
+    alb.ingress.kubernetes.io/load-balancer-name: "eks-express-ingress"
+    alb.ingress.kubernetes.io/scheme: "internet-facing"     
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    external-dns.alpha.kubernetes.io/hostname: "eks.guilherme.dpdns.org"
+    external-dns.alpha.kubernetes.io/cloudflare-proxied: "true"
 spec:
   ingressClassName: alb
-  tls:
-  - hosts:
-    - eks.devopsnanuvem.com
   rules:
   - http:
       paths:
