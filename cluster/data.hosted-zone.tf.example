@@ -1,0 +1,4 @@
+# utilizando do bloco data para recuperar valores de VPC
+data "aws_route53_zone" "this" {
+  name = var.custom_domain
+}
