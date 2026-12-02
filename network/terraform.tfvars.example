@@ -10,6 +10,8 @@ assume_role = {
   external_id = ""
 }
 
+remote_backend = "eks-express-your-bucket"
+
 vpc = {
   cidr_block               = "10.0.0.0/24"
   name                     = "nsse-vpc"
@@ -17,6 +19,7 @@ vpc = {
   public_route_table_name  = "public-route-table"
   private_route_table_name = "private-route-table"
   eip_nat_gateway_name     = "nat-gateway-eip"
+  nat_gateway_name         = "nat-gateway"
   public_subnets = [
     {
       name                    = "public-subnet-us-east-1a"

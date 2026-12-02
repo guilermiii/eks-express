@@ -28,6 +28,7 @@ variable "vpc" {
     internet_gateway_name    = string
     public_route_table_name  = string
     eip_nat_gateway_name     = string
+    nat_gateway_name         = string
     private_route_table_name = string
     # Acredito que aqui será impactado quando usar for_each
     public_subnets = list(object({

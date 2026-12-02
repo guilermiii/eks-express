@@ -7,5 +7,8 @@ resource "aws_subnet" "private" {
   cidr_block        = var.vpc.private_subnets[count.index].cidr_block
   availability_zone = var.vpc.private_subnets[count.index].availability_zone
 
-  tags = { Name = "${var.vpc.name}-${var.vpc.private_subnets[count.index].name}" }
+  tags = {
+    Name                              = "${var.vpc.name}-${var.vpc.private_subnets[count.index].name}",
+    "kubernetes.io/role/internal-elb" = "1"
+  }
 }

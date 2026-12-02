@@ -9,7 +9,7 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch = var.vpc.public_subnets[count.index].map_public_ip_on_launch
 
   tags = {
-    Name = "${var.vpc.name}-${var.vpc.public_subnets[count.index].name}",
+    Name                     = "${var.vpc.name}-${var.vpc.public_subnets[count.index].name}",
     "kubernetes.io/role/elb" = "1"
-   }
+  }
 }
