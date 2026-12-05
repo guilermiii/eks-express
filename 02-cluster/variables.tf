@@ -31,6 +31,5 @@ variable "cloudflare" {
 variable "admin_principal_arn" {
   type        = string
   description = "ARN do usuario/role IAM com acesso de administrador ao cluster"
-  default     = "arn:aws:iam::034797416371:user/admin"
 }
 

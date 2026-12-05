@@ -6,6 +6,6 @@ data "aws_subnets" "private" {
   }
   filter {
     name   = "tag:Project"
-    values = ["eks-not-so-simple-ecommerce"]
+    values = ["eks-express"]
   }
 }

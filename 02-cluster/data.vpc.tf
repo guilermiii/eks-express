@@ -2,6 +2,6 @@
 data "aws_vpc" "this" {
   filter {
     name   = "tag:Project"
-    values = ["eks-not-so-simple-ecommerce"]
+    values = ["eks-express"]
   }
 }
