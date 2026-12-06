@@ -30,70 +30,9 @@ Como o GitHub não permite `<iframe>` em arquivos Markdown, o diagrama está dis
 
 ### Visão Geral (`General`)
 
-```mermaid
-flowchart LR
-  classDef implemented fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
-  classDef planned fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,stroke-dasharray: 5 5,color:#e65100
-  classDef iac fill:#ede7f6,stroke:#5e35b1,stroke-width:2px,color:#311b92
+![Arquitetura do EKS Express](docs/img/architecture.svg)
 
-  TF["Terraform (IaC)"]:::iac
-
-  subgraph EDGE["Entrada e Segurança de Borda"]
-    DNS["DNS - Cloudflare ativo / Route 53 ref."]:::implemented
-    ELB["Elastic Load Balancer (Ingress Managed)"]:::implemented
-    ACM["Amazon Certificate Manager (Exemplo / Planejado)"]:::planned
-    WAF["AWS WAF - Request Filtering (04-security)"]:::planned
-  end
-
-  subgraph CLUSTER["Amazon EKS (v1.35)"]
-    EKS["EKS Control Plane"]:::implemented
-    NODES["EC2 Worker Nodes (Node Group + Karpenter)"]:::implemented
-
-    subgraph WORKLOADS["Add-ons e Controllers"]
-      METRICS["Metrics Server (Addon)"]:::implemented
-      KARP["Karpenter (Helm Chart) - IRSA"]:::implemented
-      EXTDNS["External DNS (Helm Chart)"]:::implemented
-      ALB["AWS Load Balancer Controller (Helm Chart) - IRSA"]:::implemented
-      CSI["AWS EBS CSI Driver (Addon) - IRSA"]:::implemented
-      CNI["VPC CNI (Default Addon)"]:::implemented
-      NODEEXP["Prometheus Node Exporter (Planejado)"]:::planned
-    end
-  end
-
-  subgraph IAM["Identidade e Acesso"]
-    OIDC["OIDC Provider (IAM / IRSA)"]:::implemented
-  end
-
-  subgraph OBS["Observabilidade"]
-    CW["CloudWatch (Control Plane Logs)"]:::implemented
-    AMP["Amazon Managed Prometheus (Planejado)"]:::planned
-    AMG["Amazon Managed Grafana (Planejado)"]:::planned
-  end
-
-  TF -.-> DNS
-  DNS -.-> ELB
-  ELB -.-> ACM
-  ELB -.-> WAF
-  ELB -.-> EKS
-  EKS -.-> NODES
-
-  NODES -.-> METRICS
-  NODES -.-> KARP
-  NODES -.-> EXTDNS
-  NODES -.-> ALB
-  NODES -.-> CSI
-  NODES -.-> CNI
-  NODES -.-> NODEEXP
-  NODES -.-> CW
-
-  KARP -.->|IRSA| OIDC
-  ALB -.->|IRSA| OIDC
-  CSI -.->|IRSA| OIDC
-  EXTDNS -.->|IRSA opcional| OIDC
-
-  CW -.-> AMP
-  AMG -.-> AMP
-```
+<sub>Versão estática: [architecture.jpg](docs/img/architecture.jpg)</sub>
 
 > **Legenda:**
 > - **Verde (borda sólida):** já provisionado no repositório.
@@ -104,42 +43,9 @@ flowchart LR
 
 ### Topologia de Rede (`Network`)
 
-```mermaid
-flowchart TB
-  subgraph AWS["AWS Cloud - Region (ex: us-east-1)"]
-    subgraph VPC["VPC (10.0.0.0/24 - 256 IPs)"]
-      IGW["Internet Gateway"]
+![Topologia de rede](docs/img/network.svg)
 
-      subgraph AZ1["Availability Zone A (ex: us-east-1a)"]
-        PUB1["Public Subnet - 10.0.0.0/26 (10.0.0.0 - 10.0.0.63)"]
-        NAT1["NAT Gateway 1a + EIP"]
-        PRIV1["Private Subnet - 10.0.0.128/26 (10.0.0.128 - 10.0.0.191)"]
-      end
-
-      subgraph AZ2["Availability Zone B (ex: us-east-1b)"]
-        PUB2["Public Subnet - 10.0.0.64/26 (10.0.0.64 - 10.0.0.127)"]
-        NAT2["NAT Gateway 1b + EIP"]
-        PRIV2["Private Subnet - 10.0.0.192/26 (10.0.0.192 - 10.0.0.255)"]
-      end
-    end
-
-    subgraph RT["Route Tables"]
-      RTPUB["Public Route Table: 10.0.0.0/24 -> local | 0.0.0.0/0 -> internet-gateway"]
-      RTPRIV["Private Route Table: 10.0.0.0/24 -> local | 0.0.0.0/0 -> nat-gateway"]
-    end
-  end
-
-  IGW --- PUB1
-  IGW --- PUB2
-  PUB1 --- NAT1
-  PUB2 --- NAT2
-  NAT1 -.-> PRIV1
-  NAT2 -.-> PRIV2
-  RTPUB -.-> PUB1
-  RTPUB -.-> PUB2
-  RTPRIV -.-> PRIV1
-  RTPRIV -.-> PRIV2
-```
+<sub>Versão estática: [network.jpg](docs/img/network.jpg)</sub>
 
 | Tabela de Rotas | Destino | Alvo |
 | :--- | :--- | :--- |

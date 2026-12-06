@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 940" width="1300" height="940"><title>EKS Express — Topologia de rede</title><style>
+text{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif}
+.t{font-size:17px;font-weight:600}.s{font-size:12.5px;opacity:.75}
+.g{font-size:14px;font-weight:700;letter-spacing:.08em;fill:#64748b}
+.flow{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:3 9;animation:fl 1.1s linear infinite}
+.irsa{stroke:#8b5cf6}.main{stroke:#10b981}.soft{stroke:#94a3b8}.pl{stroke:#f97316}
+@keyframes fl{to{stroke-dashoffset:-12}}
+.pulse{animation:pu 2.6s ease-in-out infinite}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.55}}
+</style><defs>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity=".10"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient>
+</defs><rect width="1300" height="940" fill="url(#bg)"/><text x="40" y="52" style="font-size:26px;font-weight:700;fill:#0f172a">EKS Express — Topologia de rede</text>
+<g transform="translate(0,40)"><g><rect x="520" y="35" width="260" height="56" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="650.0" y="69.0" text-anchor="middle" fill="#1e3a8a">Internet</text></g>
+<rect x="40" y="130" width="1220" height="740" rx="22" fill="#ffffffcc" stroke="#93c5fd" stroke-width="1.5"/>
+<text class="g" x="62" y="160">AWS CLOUD · US-EAST-1</text>
+<rect x="70" y="175" width="1160" height="475" rx="22" fill="#ffffffcc" stroke="#60a5fa" stroke-width="1.5"/>
+<text class="g" x="92" y="205">VPC · 10.0.0.0/24 · 256 IPS</text>
+<g><rect x="505" y="215" width="290" height="70" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="650.0" y="256.0" text-anchor="middle" fill="#1e3a8a">Internet Gateway</text></g>
+<rect x="100" y="320" width="520" height="315" rx="22" fill="#ffffffcc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="g" x="598" y="350" text-anchor="end">AVAILABILITY ZONE A</text>
+<g><rect x="125" y="360" width="220" height="100" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="235.0" y="407.0" text-anchor="middle" fill="#713f12">Public subnet</text>
+<text class="s" x="235.0" y="426.0" text-anchor="middle" fill="#713f12">10.0.0.0/26</text></g>
+<g><rect x="375" y="365" width="220" height="90" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="485.0" y="407.0" text-anchor="middle" fill="#1e3a8a">NAT Gateway 1a</text>
+<text class="s" x="485.0" y="426.0" text-anchor="middle" fill="#1e3a8a">+ Elastic IP</text></g>
+<g><rect x="125" y="505" width="470" height="100" rx="14" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="360.0" y="552.0" text-anchor="middle" fill="#134e4a">Private subnet (EKS nodes)</text>
+<text class="s" x="360.0" y="571.0" text-anchor="middle" fill="#134e4a">10.0.0.128/26</text></g>
+<rect x="680" y="320" width="520" height="315" rx="22" fill="#ffffffcc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="g" x="1178" y="350" text-anchor="end">AVAILABILITY ZONE B</text>
+<g><rect x="705" y="360" width="220" height="100" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="815.0" y="407.0" text-anchor="middle" fill="#713f12">Public subnet</text>
+<text class="s" x="815.0" y="426.0" text-anchor="middle" fill="#713f12">10.0.0.64/26</text></g>
+<g><rect x="955" y="365" width="220" height="90" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="1065.0" y="407.0" text-anchor="middle" fill="#1e3a8a">NAT Gateway 1b</text>
+<text class="s" x="1065.0" y="426.0" text-anchor="middle" fill="#1e3a8a">+ Elastic IP</text></g>
+<g><rect x="705" y="505" width="470" height="100" rx="14" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="940.0" y="552.0" text-anchor="middle" fill="#134e4a">Private subnet (EKS nodes)</text>
+<text class="s" x="940.0" y="571.0" text-anchor="middle" fill="#134e4a">10.0.0.192/26</text></g>
+<rect x="70" y="670" width="1160" height="170" rx="22" fill="#ffffffcc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="g" x="92" y="700">ROUTE TABLES</text>
+<g><rect x="100" y="715" width="540" height="95" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="370.0" y="759.5" text-anchor="middle" fill="#713f12">Public route table</text>
+<text class="s" x="370.0" y="778.5" text-anchor="middle" fill="#713f12">10.0.0.0/24 → local  ·  0.0.0.0/0 → igw</text></g>
+<g><rect x="660" y="715" width="540" height="95" rx="14" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="930.0" y="759.5" text-anchor="middle" fill="#134e4a">Private route table</text>
+<text class="s" x="930.0" y="778.5" text-anchor="middle" fill="#134e4a">10.0.0.0/24 → local  ·  0.0.0.0/0 → nat-gateway</text></g>
+<path d="M650.0,91 C650.0,153.0 650.0,153.0 650.0,215" class="flow main"/>
+<path d="M650.0,285 C650.0,322.5 235.0,322.5 235.0,360" class="flow main"/>
+<path d="M650.0,285 C650.0,322.5 815.0,322.5 815.0,360" class="flow main"/>
+<path d="M345,410.0 C360.0,410.0 360.0,410.0 375,410.0" class="flow main"/>
+<path d="M485.0,455 C485.0,480.0 360.0,480.0 360.0,505" class="flow main"/>
+<path d="M925,410.0 C940.0,410.0 940.0,410.0 955,410.0" class="flow main"/>
+<path d="M1065.0,455 C1065.0,480.0 940.0,480.0 940.0,505" class="flow main"/></g>
+</svg>

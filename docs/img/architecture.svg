@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900"><title>EKS Express — Arquitetura</title><style>
+text{font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif}
+.t{font-size:17px;font-weight:600}.s{font-size:12.5px;opacity:.75}
+.g{font-size:14px;font-weight:700;letter-spacing:.08em;fill:#64748b}
+.flow{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:3 9;animation:fl 1.1s linear infinite}
+.irsa{stroke:#8b5cf6}.main{stroke:#10b981}.soft{stroke:#94a3b8}.pl{stroke:#f97316}
+@keyframes fl{to{stroke-dashoffset:-12}}
+.pulse{animation:pu 2.6s ease-in-out infinite}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.55}}
+</style><defs>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity=".10"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient>
+</defs><rect width="1500" height="900" fill="url(#bg)"/><text x="40" y="52" style="font-size:26px;font-weight:700;fill:#0f172a">EKS Express — Arquitetura</text>
+<g transform="translate(0,0)"><rect x="900" y="33" width="26" height="18" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+<text class="s" x="936" y="47" fill="#334155" style="opacity:1;font-size:14px">Implementado</text>
+<rect x="1070" y="33" width="26" height="18" rx="5" fill="#fff7ed" stroke="#f97316" stroke-width="2" stroke-dasharray="7 5"/>
+<text class="s" x="1106" y="47" fill="#334155" style="opacity:1;font-size:14px">Planejado</text>
+<rect x="1240" y="33" width="26" height="18" rx="5" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2" />
+<text class="s" x="1276" y="47" fill="#334155" style="opacity:1;font-size:14px">IaC</text>
+<g><rect x="40" y="330" width="110" height="80" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="95.0" y="367.0" text-anchor="middle" fill="#4c1d95">Terraform</text>
+<text class="s" x="95.0" y="386.0" text-anchor="middle" fill="#4c1d95">IaC</text></g>
+<rect x="190" y="80" width="270" height="780" rx="22" fill="#ffffffcc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="g" x="212" y="110">ENTRADA E BORDA</text>
+<g><rect x="215" y="130" width="220" height="80" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="325.0" y="167.0" text-anchor="middle" fill="#065f46">DNS</text>
+<text class="s" x="325.0" y="186.0" text-anchor="middle" fill="#065f46">Cloudflare ativo / Route 53 ref.</text></g>
+<g><rect x="215" y="290" width="220" height="80" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="325.0" y="327.0" text-anchor="middle" fill="#065f46">Elastic Load Balancer</text>
+<text class="s" x="325.0" y="346.0" text-anchor="middle" fill="#065f46">Ingress gerenciado</text></g>
+<g class="pulse"><rect x="215" y="470" width="220" height="80" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2" stroke-dasharray="7 5" filter="url(#sh)"/>
+<text class="t" x="325.0" y="507.0" text-anchor="middle" fill="#9a3412">AWS WAF</text>
+<text class="s" x="325.0" y="526.0" text-anchor="middle" fill="#9a3412">Request filtering (04-security)</text></g>
+<g class="pulse"><rect x="215" y="620" width="220" height="80" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2" stroke-dasharray="7 5" filter="url(#sh)"/>
+<text class="t" x="325.0" y="657.0" text-anchor="middle" fill="#9a3412">Certificate Manager</text>
+<text class="s" x="325.0" y="676.0" text-anchor="middle" fill="#9a3412">Exemplo / planejado</text></g>
+<rect x="460" y="80" width="570" height="640" rx="22" fill="#ffffffcc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="g" x="482" y="110">AMAZON EKS  V1.35</text>
+<g><rect x="490" y="160" width="210" height="80" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="595.0" y="206.0" text-anchor="middle" fill="#065f46">EKS Control Plane</text></g>
+<g><rect x="490" y="380" width="210" height="90" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="595.0" y="422.0" text-anchor="middle" fill="#065f46">EC2 Worker Nodes</text>
+<text class="s" x="595.0" y="441.0" text-anchor="middle" fill="#065f46">Node Group + Karpenter</text></g>
+<rect x="730" y="120" width="250" height="580" rx="22" fill="#ffffffcc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="g" x="752" y="150">ADD-ONS / CONTROLLERS</text>
+<g><rect x="750" y="170" width="210" height="60" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="855.0" y="197.0" text-anchor="middle" fill="#065f46">Metrics Server</text>
+<text class="s" x="855.0" y="216.0" text-anchor="middle" fill="#065f46">Addon</text></g>
+<g><rect x="750" y="242" width="210" height="60" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="855.0" y="269.0" text-anchor="middle" fill="#065f46">Karpenter</text>
+<text class="s" x="855.0" y="288.0" text-anchor="middle" fill="#065f46">Helm · IRSA</text></g>
+<g><rect x="750" y="314" width="210" height="60" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="855.0" y="341.0" text-anchor="middle" fill="#065f46">External DNS</text>
+<text class="s" x="855.0" y="360.0" text-anchor="middle" fill="#065f46">Helm</text></g>
+<g><rect x="750" y="386" width="210" height="60" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="855.0" y="413.0" text-anchor="middle" fill="#065f46">AWS LB Controller</text>
+<text class="s" x="855.0" y="432.0" text-anchor="middle" fill="#065f46">Helm · IRSA</text></g>
+<g><rect x="750" y="458" width="210" height="60" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="855.0" y="485.0" text-anchor="middle" fill="#065f46">EBS CSI Driver</text>
+<text class="s" x="855.0" y="504.0" text-anchor="middle" fill="#065f46">Addon · IRSA</text></g>
+<g><rect x="750" y="530" width="210" height="60" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="855.0" y="557.0" text-anchor="middle" fill="#065f46">VPC CNI</text>
+<text class="s" x="855.0" y="576.0" text-anchor="middle" fill="#065f46">Addon padrão</text></g>
+<g class="pulse"><rect x="750" y="602" width="210" height="60" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2" stroke-dasharray="7 5" filter="url(#sh)"/>
+<text class="t" x="855.0" y="629.0" text-anchor="middle" fill="#9a3412">Node Exporter</text>
+<text class="s" x="855.0" y="648.0" text-anchor="middle" fill="#9a3412">Planejado</text></g>
+<rect x="1060" y="80" width="380" height="170" rx="22" fill="#ffffffcc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="g" x="1082" y="110">IDENTIDADE E ACESSO</text>
+<g><rect x="1090" y="130" width="320" height="80" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="1250.0" y="167.0" text-anchor="middle" fill="#065f46">OIDC Provider</text>
+<text class="s" x="1250.0" y="186.0" text-anchor="middle" fill="#065f46">IAM / IRSA</text></g>
+<rect x="1060" y="400" width="380" height="460" rx="22" fill="#ffffffcc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text class="g" x="1082" y="430">OBSERVABILIDADE</text>
+<g class="pulse"><rect x="1090" y="450" width="320" height="80" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2" stroke-dasharray="7 5" filter="url(#sh)"/>
+<text class="t" x="1250.0" y="487.0" text-anchor="middle" fill="#9a3412">Managed Grafana</text>
+<text class="s" x="1250.0" y="506.0" text-anchor="middle" fill="#9a3412">Planejado</text></g>
+<g class="pulse"><rect x="1090" y="580" width="320" height="80" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2" stroke-dasharray="7 5" filter="url(#sh)"/>
+<text class="t" x="1250.0" y="617.0" text-anchor="middle" fill="#9a3412">Managed Prometheus</text>
+<text class="s" x="1250.0" y="636.0" text-anchor="middle" fill="#9a3412">Planejado</text></g>
+<g><rect x="1090" y="730" width="320" height="80" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"  filter="url(#sh)"/>
+<text class="t" x="1250.0" y="767.0" text-anchor="middle" fill="#065f46">CloudWatch</text>
+<text class="s" x="1250.0" y="786.0" text-anchor="middle" fill="#065f46">Logs do control plane</text></g>
+<path d="M150,370.0 C182.5,370.0 182.5,170.0 215,170.0" class="flow irsa"/>
+<path d="M325.0,210 C325.0,250.0 325.0,250.0 325.0,290" class="flow main"/>
+<path d="M325.0,370 C325.0,420.0 325.0,420.0 325.0,470" class="flow pl"/>
+<path d="M325.0,550 C325.0,585.0 325.0,585.0 325.0,620" class="flow pl"/>
+<path d="M435,330.0 C462.5,330.0 462.5,200.0 490,200.0" class="flow main"/>
+<path d="M595.0,240 C595.0,310.0 595.0,310.0 595.0,380" class="flow main"/>
+<path d="M715,425 V200 M715,425 V632" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+<path d="M715,200 H750" class="flow soft"/>
+<path d="M715,272 H750" class="flow soft"/>
+<path d="M715,344 H750" class="flow soft"/>
+<path d="M715,416 H750" class="flow soft"/>
+<path d="M715,488 H750" class="flow soft"/>
+<path d="M715,560 H750" class="flow soft"/>
+<path d="M715,632 H750" class="flow pl"/>
+<path d="M1020,272 V488 M1020,272 V170 H1090" fill="none" stroke="#c4b5fd" stroke-width="2.4"/>
+<path d="M960,272 H1020" class="flow irsa"/>
+<path d="M960,416 H1020" class="flow irsa"/>
+<path d="M960,488 H1020" class="flow irsa"/>
+<path d="M960,344 H1020" class="flow irsa"/>
+<path d="M1020,170 H1090" class="flow irsa"/>
+<text class="s" x="1040" y="160" fill="#6d28d9" style="font-weight:700;opacity:1">IRSA</text>
+<path d="M595.0,470 C595,860 900,860 1090,770.0" class="flow soft"/>
+<path d="M1250.0,730 C1250.0,695.0 1250.0,695.0 1250.0,660" class="flow pl"/>
+<path d="M1250.0,530 C1250.0,555.0 1250.0,555.0 1250.0,580" class="flow pl"/></g>
+</svg>
