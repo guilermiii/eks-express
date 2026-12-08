@@ -1,6 +1,6 @@
 # EKS Express
 
-[![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen?style=flat-square)](#status-do-projeto)
+[![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen?style=flat-square)](#arquitetura-modular)
 [![Terraform](https://img.shields.io/badge/Terraform-%3E%201.11.0-7B42BC?style=flat-square&logo=terraform&logoColor=white)](https://developer.hashicorp.com/terraform)
 [![AWS Provider](https://img.shields.io/badge/AWS%20Provider-~%3E%206.0-FF9900?style=flat-square&logo=amazonwebservices&logoColor=white)](https://registry.terraform.io/providers/hashicorp/aws/latest)
 [![Amazon EKS](https://img.shields.io/badge/Amazon%20EKS-v1.35-FF9900?style=flat-square&logo=amazoneks&logoColor=white)](https://aws.amazon.com/eks/)
@@ -8,26 +8,17 @@
 [![AWS WAF](https://img.shields.io/badge/Security-AWS%20WAFv2-DD344C?style=flat-square&logo=amazonwebservices&logoColor=white)](https://aws.amazon.com/waf/)
 [![Observability](https://img.shields.io/badge/Observability-AMP%20%2B%20AMG-E6522C?style=flat-square&logo=prometheus&logoColor=white)](https://aws.amazon.com/prometheus/)
 
-Repositório de Infraestrutura como Código (**IaC**) com **Terraform** para provisionamento modular e completo de um cluster **Amazon EKS** na AWS — cobrindo backend remoto, rede multi-AZ, cluster EKS com add-ons/controllers, auto scaling com **Karpenter**, borda de segurança com **AWS WAFv2** e stack de observabilidade gerenciada com **Amazon Managed Prometheus (AMP)** e **Amazon Managed Grafana (AMG)**.
+Repositório **Terraform modular** de Infraestrutura como Código (**IaC**) para provisionamento completo de um cluster **Amazon EKS** na AWS — cobrindo rede multi-AZ (`for_each`), cluster EKS, controllers in-cluster, auto scaling com **Karpenter**, borda de segurança com **AWS WAFv2** e observabilidade gerenciada com **Amazon Managed Prometheus (AMP)** e **Amazon Managed Grafana (AMG)**.
 
-Organizado em 6 camadas independentes com estado remoto no **Amazon S3** e *state locking* nativo (`use_lockfile = true`).
+Projetado com separação limpa entre **módulos reutilizáveis** ([`modules/`](./modules)) e **composições por ambiente** ([`environments/`](./environments)), utilizando estado remoto no **Amazon S3** com *state locking* nativo (`use_lockfile = true`).
 
 ---
 
 ## Arquitetura e Diagramas
 
-O desenho completo da arquitetura está versionado no arquivo [`EKS.drawio`](./EKS.drawio) (contendo as abas **`General`** e **`Network`** com ícones AWS e fluxos animados).
+O desenho completo da arquitetura está versionado no arquivo [`EKS.drawio`](./EKS.drawio) (abas **`General`** e **`Network`**):
 
-O diagrama pode ser explorado de **duas formas**:
-
-1. **Visualizador oficial do `diagrams.net` (arquivo `.drawio` original com animações, zoom, pan e alternância entre abas):**
-
-   [![Abrir Diagrama Interativo no diagrams.net](https://img.shields.io/badge/Diagrama%20Interativo-Abrir%20EKS.drawio%20no%20diagrams.net-F08705?style=for-the-badge&logo=diagramsdotnet&logoColor=white)](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&layers=1&nav=1&title=EKS.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fguilermiii%2Feks-express%2Fmain%2FEKS.drawio)
-
-   > [!TIP]
-   > Também é possível abrir e editar [`EKS.drawio`](./EKS.drawio) localmente no [draw.io Desktop](https://www.drawio.com/) ou na extensão **Draw.io Integration** do VS Code.
-
-2. **Diagramas SVG animados embutidos abaixo** (gerados por [`docs/img/generate.py`](./docs/img/generate.py)):
+[![Abrir Diagrama Interativo no diagrams.net](https://img.shields.io/badge/Diagrama%20Interativo-Abrir%20EKS.drawio%20no%20diagrams.net-F08705?style=for-the-badge&logo=diagramsdotnet&logoColor=white)](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&layers=1&nav=1&title=EKS.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fguilermiii%2Feks-express%2Fmain%2FEKS.drawio)
 
 ### Visão Geral (`General`)
 
@@ -36,9 +27,9 @@ O diagrama pode ser explorado de **duas formas**:
 <sub>Versão estática: [architecture.jpg](docs/img/architecture.jpg)</sub>
 
 > **Legenda:**
-> - **Verde (borda sólida):** provisionado no repositório (`00-backend` a `05-monitoring`).
-> - **Laranja (borda tracejada):** referência opcional disponível em arquivo `.example` (`02-cluster/aws-acm.tf.example` e `02-cluster/data.hosted-zone.tf.example`).
-> - **Nota sobre DNS:** O diagrama `EKS.drawio` ilustra Route 53 como referência; na implementação (`02-cluster`), o **External DNS** está configurado com **Cloudflare**, mantendo exemplos prontos para **Route 53 + ACM**.
+> - **Verde (borda sólida):** provisionado pelos módulos em [`modules/`](./modules).
+> - **Laranja (borda tracejada):** referência opcional disponível em [`examples/route53-acm/`](./examples/route53-acm).
+> - **Nota sobre DNS:** O **External DNS** está configurado com **Cloudflare** em `modules/eks-addons`, mantendo IAM/exemplos prontos para **Route 53 + ACM**.
 
 ---
 
@@ -55,20 +46,20 @@ O diagrama pode ser explorado de **duas formas**:
 | **Private Route Table** | Private Subnets (EKS) + Private Observability Subnets (AZ `a` e `b`) | `10.0.0.0/24` | `local` |
 | **Private Route Table** | Private Subnets (EKS) + Private Observability Subnets (AZ `a` e `b`) | `0.0.0.0/0` | `nat-gateway` (por AZ) |
 
-> **Nota sobre CIDRs:** Os blocos CIDR são totalmente parametrizáveis via variável `vpc`. O diagrama acima reflete a divisão em subnets `/27` adotada em [`01-network/terraform.tfvars.example`](./01-network/terraform.tfvars.example) (2 públicas, 2 privadas para o EKS e 2 privadas dedicadas para Observabilidade dentro da VPC `10.0.0.0/24`).
-
 ---
 
-## Status do Projeto
+## Arquitetura Modular
 
-| Módulo / Camada | Diretório | Remote State (`S3 key`) | Status | Resumo |
-| :--- | :--- | :--- | :--- | :--- |
-| **Backend Remoto** | [`00-backend/`](./00-backend) | `prod/main.tfstate` | Concluído | Configuração base de backend S3 com criptografia, `use_lockfile = true` e `assume_role`. |
-| **Rede (VPC)** | [`01-network/`](./01-network) | `prod/network.tfstate` | Concluído | VPC, 2 subnets públicas, 2 privadas (EKS) e 2 privadas de observabilidade (2 AZs), IGW, NAT Gateways + EIPs, Route Tables e tags EKS/Karpenter/Purpose. |
-| **Cluster EKS** | [`02-cluster/`](./02-cluster) | `prod/cluster.tfstate` | Concluído | EKS v1.35 (integrado às subnets privadas e de observabilidade), Control Plane logs, Access Entry, Node Group AL2023, OIDC/IRSA, Metrics Server, EBS CSI, ALB Controller e External DNS (Cloudflare). |
-| **Auto Scaling** | [`03-karpenter-auto-scaling/`](./03-karpenter-auto-scaling) | `prod/karpenter.tfstate` | Concluído | Karpenter CRDs + Controller via Helm OCI, IAM (Controller IRSA + Node Role), `EC2NodeClass` e `NodePool` (Spot/On-Demand + consolidação). |
-| **Segurança** | [`04-security/`](./04-security) | `prod/security.tfstate` | Concluído | AWS WAFv2 Web ACL (`REGIONAL`) com filtro geográfico (BR), 5 grupos gerenciados AWS, pipeline de labels (`nsse:suspicious:request`) e resposta `403` customizada em JSON. |
-| **Observabilidade** | [`05-monitoring/`](./05-monitoring) | `prod/monitoring.tfstate` | Concluído | EKS Add-on `prometheus-node-exporter`, Amazon Managed Prometheus (workspace + logs CloudWatch + EKS Managed Scraper) e Amazon Managed Grafana (AWS SSO + VPC + IAM). |
+O repositório separa **o que provisionar** (módulos puros em `modules/`, sem `backend` nem `provider`) de **onde e como provisionar** (stacks por ambiente em `environments/<env>/`):
+
+| Stack (`environments/prod/`) | Remote State (`S3 key`) | Providers | Módulos Compostos |
+| :--- | :--- | :--- | :--- |
+| [`01-foundation/`](./environments/prod/01-foundation) | `prod/foundation.tfstate` | `aws` | `modules/network`, `modules/eks`, `modules/security-waf` |
+| [`02-platform/`](./environments/prod/02-platform) | `prod/platform.tfstate` | `aws`, `helm`, `kubernetes`, `kubectl` | `modules/eks-addons`, `modules/karpenter`, `modules/monitoring` |
+
+> [!TIP]
+> **Por que 2 stacks (`01-foundation` + `02-platform`)?**
+> Separar a criação da infraestrutura AWS (`01-foundation`) dos recursos que dependem da API do Kubernetes (`02-platform`) segue a recomendação oficial da HashiCorp — evitando falhas de inicialização dos providers `kubernetes`/`helm`/`kubectl` no mesmo state do `aws_eks_cluster` — e reduz o deploy completo para apenas **2 execuções** do Terraform.
 
 ---
 
@@ -76,75 +67,61 @@ O diagrama pode ser explorado de **duas formas**:
 
 ```text
 eks-express/
-├── 00-backend/                      # Configuração base de backend S3 e provider AWS
-├── 01-network/                      # VPC, Subnets (públicas, EKS e observabilidade), IGW, NAT Gateways, EIPs e Route Tables
-│   └── terraform.tfvars.example     # Exemplo de variáveis de rede
-├── 02-cluster/                      # Cluster EKS, Node Group, OIDC/IRSA, Add-ons e Helm Charts
-│   ├── aws-acm.tf.example           # Exemplo de certificado ACM + validação DNS no Route 53
-│   ├── data.hosted-zone.tf.example  # Exemplo de data source para Hosted Zone no Route 53
-│   └── samples/                     # Manifestos Kubernetes para validação
+├── modules/                                 # Módulos Terraform reutilizáveis (sem backend/provider)
+│   ├── network/                             # VPC, IGW, EIPs, NAT GWs, Subnets (for_each) e Route Tables
+│   ├── eks/                                 # EKS Cluster, Node Group, IAM, Access Entries, OIDC e Add-ons AWS
+│   ├── eks-addons/                          # AWS Load Balancer Controller e External DNS (Cloudflare) via Helm
+│   ├── karpenter/                           # Karpenter IAM, SG Tag, Helm OCI (CRDs + Controller), EC2NodeClass e NodePool
+│   ├── security-waf/                        # AWS WAFv2 Web ACL (geo-blocking, AWS Managed Rules e resposta 403 JSON)
+│   └── monitoring/                          # Node Exporter, Amazon Managed Prometheus, Scraper EKS e Managed Grafana
+├── environments/                            # Composições concretas por ambiente (ex: prod, dev, staging)
+│   └── prod/
+│       ├── 01-foundation/                   # Stack 1: network + eks + security-waf
+│       │   └── terraform.tfvars.example
+│       └── 02-platform/                     # Stack 2: eks-addons + karpenter + monitoring
+│           └── terraform.tfvars.example
+├── examples/                                # Referências opcionais e manifestos Kubernetes de validação
+│   ├── route53-acm/
+│   │   ├── aws-acm.tf.example
+│   │   └── data.hosted-zone.tf.example
+│   └── kubernetes/
 │       ├── csi-sample-deployment.yaml
-│       └── ingress-sample-deployment.yaml
-├── 03-karpenter-auto-scaling/       # Karpenter (CRDs, Controller, IAM, EC2NodeClass e NodePool)
-│   └── karpenter.yaml               # Deployment de exemplo para testar provisionamento de nós
-├── 04-security/                     # AWS WAFv2 Web ACL (geo-blocking, AWS Managed Rules e resposta 403 customizada)
-├── 05-monitoring/                   # Node Exporter, Amazon Managed Prometheus, Scraper EKS e Amazon Managed Grafana
-│   └── prometheus/
-│       └── scrape-config.yaml       # Configuração de scrape de pods para o AMP Managed Scraper
-├── docs/img/                        # Script gerador e diagramas SVG/JPG de arquitetura e rede
-├── EKS.drawio                       # Diagrama fonte da arquitetura (abas General e Network)
+│       ├── ingress-sample-deployment.yaml
+│       └── karpenter.yaml
+├── docs/img/                                # Script gerador e diagramas SVG/JPG de arquitetura e rede
+├── EKS.drawio                               # Diagrama fonte da arquitetura (abas General e Network)
 └── README.md
 ```
 
 ---
 
-## Detalhamento dos Módulos Implementados
+## Catálogo de Módulos
 
-### `00-backend`
-- Define o padrão de execução com **Terraform `> 1.11.0`** e **AWS Provider `~> 6.0`**.
-- Utiliza **Amazon S3** com criptografia habilitada (`encrypt = true`) e *state locking* nativo via lockfile (`use_lockfile = true`), dispensando tabela DynamoDB.
-- Autentica na AWS via `assume_role` com `role_arn` e `external_id`, aplicando `default_tags` em todos os recursos.
+### [`modules/network`](./modules/network)
+- Provisiona **VPC** (com DNS hostnames/support), **Internet Gateway**, **Elastic IPs**, **NAT Gateways** (1 por AZ), **Route Tables** públicas/privadas e subnets (`public`, `private` para EKS e `observability`) utilizando **`for_each`** indexado por AZ.
+- Aplica automaticamente as tags `kubernetes.io/role/elb`, `kubernetes.io/role/internal-elb`, `karpenter.sh/discovery = var.cluster_name` e `Purpose` (`eks-express` / `Observability`).
+- Exporta `vpc_id`, `internet_gateway_id`, `public_subnet_ids`, `private_subnet_ids`, `observability_subnet_ids`, `public_route_table_id` e `private_route_table_ids`.
 
-### `01-network`
-- Provisiona a **VPC**, **Internet Gateway**, **Elastic IPs**, **NAT Gateways** (um por subnet pública), **Route Tables** públicas e privadas e 6 subnets distribuídas em 2 Availability Zones (2 públicas, 2 privadas para o EKS e 2 privadas dedicadas para Observabilidade).
-- Aplica automaticamente as tags exigidas pelo EKS, Karpenter e descoberta de subnets:
-  - Subnets públicas: `kubernetes.io/role/elb = "1"`
-  - Subnets privadas (EKS): `kubernetes.io/role/internal-elb = "1"`, `karpenter.sh/discovery = "eks-express-cluster"` e `Purpose = "eks-express"`
-  - Subnets privadas (Observabilidade): `Purpose = "Observability"` (associadas à Private Route Table para saída via NAT Gateway)
-- Exporta `vpc_id`, `internet_gateway_id`, `public_subnet_ids`, `private_subnet_ids`, `public_route_table_id` e `private_route_table_ids`.
+### [`modules/eks`](./modules/eks)
+- Provisiona o **Amazon EKS** (Control Plane logs no CloudWatch, `API_AND_CONFIG_MAP`, `aws_eks_access_entry` com `AmazonEKSClusterAdminPolicy`), **Managed Node Group** (AL2023), **OIDC Provider** e add-ons nativos AWS (`metrics-server` e `aws-ebs-csi-driver` com IRSA).
+- Todos os nomes de IAM Roles são prefixados com `var.cluster_name` para permitir múltiplos ambientes na mesma conta AWS sem conflito.
 
-### `02-cluster`
-- **EKS Cluster (`eks-express-cluster`, v1.35):** implantado nas subnets privadas (EKS + Observabilidade) com logs do Control Plane enviados ao CloudWatch (`api`, `audit`, `authenticator`, `controllerManager`, `scheduler`), exportando `name`, `arn`, `id`, `endpoint`, `certificate_authority`, `oidc_url`, `oidc_arn`, `security_group` e `nodegroup_name`.
-- **Autenticação e Acesso:** `API_AND_CONFIG_MAP` com `bootstrap_cluster_creator_admin_permissions = true` e `aws_eks_access_entry` associando `AmazonEKSClusterAdminPolicy` ao `var.admin_principal_arn`.
-- **Managed Node Group (`eks-express-node-group`):** 3 instâncias `t3.small` (`ON_DEMAND`, AMI `AL2023_x86_64_STANDARD`), servindo de base estável para controllers críticos (como o próprio Karpenter).
-- **OIDC & IRSA:** cria o Identity Provider OIDC do cluster para concessão de permissões IAM granulares via ServiceAccount.
-- **Add-ons oficiais AWS:** `metrics-server` e `aws-ebs-csi-driver` (com IRSA).
-- **Controllers via Helm:**
-  - `aws-load-balancer-controller` (`v3.6.3`, namespace `kube-system`, IRSA) para criação automática de ALBs a partir de recursos `Ingress`.
-  - `external-dns` (`v1.16.1`) configurado com provider **Cloudflare** (token injetado via Kubernetes Secret). Exemplos de integração alternativa com Route 53 e ACM estão disponíveis em [`aws-acm.tf.example`](./02-cluster/aws-acm.tf.example) e [`data.hosted-zone.tf.example`](./02-cluster/data.hosted-zone.tf.example).
+### [`modules/security-waf`](./modules/security-waf)
+- Provisiona **AWS WAFv2 Web ACL** (`REGIONAL`) com pipeline de inspeção baseada em labels:
+  - `00-CountryChecker`: marca requisições fora dos países permitidos (padrão `["BR"]`) com o label `nsse:suspicious:request`.
+  - 5 grupos gerenciados AWS (`AmazonIpReputationList`, `AnonymousIpList`, `SQLiRuleSet`, `BotControlRuleSet`, `CommonRuleSet`) configuráveis via `var.managed_rule_groups`.
+  - `98-SuspiciousRequestFlagger` + `99-CustomForbiddenResponse`: consolida alertas e bloqueia com HTTP `403` em JSON customizado.
 
-### `03-karpenter-auto-scaling`
-- Consome os outputs do cluster (`endpoint`, `certificate_authority`, `oidc_arn`, `security_group`, `nodegroup_name`) diretamente via `terraform_remote_state`.
-- Instala separadamente os charts OCI oficiais (`oci://public.ecr.aws/karpenter`) de **CRDs** (`karpenter-crd`) e do **Controller** (`karpenter`), com `nodeAffinity` para rodar exclusivamente no Managed Node Group e `podAntiAffinity` entre hosts.
-- Provisiona a IAM Role do Controller (IRSA), a IAM Role/Instance Profile dos nós gerenciados e aplica a tag `karpenter.sh/discovery` no Security Group do cluster.
-- Cria via `kubectl_manifest` (`alekc/kubectl ~> 2.1`):
-  - **`EC2NodeClass` (`default`):** seleciona `al2023@latest`, subnets e security groups via tag `karpenter.sh/discovery`.
-  - **`NodePool` (`default`):** arquitetura `amd64`, capacidade `spot` e `on-demand`, famílias `c`, `m`, `r`, `t` (geração `> 2`) e consolidação automática `WhenEmptyOrUnderutilized` após `1m`.
+### [`modules/eks-addons`](./modules/eks-addons)
+- Instala controllers in-cluster via Helm e Kubernetes com *feature flags* (`enable_alb_controller`, `enable_external_dns`):
+  - **AWS Load Balancer Controller** (`v3.6.3`, namespace `kube-system`, IRSA).
+  - **External DNS** (`v1.16.1`, namespace `external-dns`) integrado ao **Cloudflare** via Kubernetes Secret (além de IAM Role/Policy pronta para Route 53).
 
-### `04-security`
-- Provisiona uma **AWS WAFv2 Web ACL** (`waf-eks-express-webacl`, escopo `REGIONAL`) com ação padrão `allow` e métricas/requisições amostradas habilitadas no CloudWatch.
-- Implementa uma pipeline de inspeção baseada em **labels**:
-  - `00-CountryChecker` (prioridade `1`): marca requisições fora do Brasil (`BR`) com o label `nsse:suspicious:request`.
-  - 5 grupos gerenciados AWS avaliados em modo `count` (prioridades `2` a `6`): `AWSManagedRulesAmazonIpReputationList`, `AWSManagedRulesAnonymousIpList`, `AWSManagedRulesSQLiRuleSet`, `AWSManagedRulesBotControlRuleSet` e `AWSManagedRulesCommonRuleSet`.
-  - `98-SuspiciousRequestFlagger` (prioridade `98`): captura qualquer label do namespace `awswaf:managed:aws:` e consolida em `nsse:suspicious:request`.
-  - `99-CustomForbiddenResponse` (prioridade `99`): bloqueia requisições marcadas com `nsse:suspicious:request` retornando HTTP `403` com corpo JSON customizado (`403-CustomForbiddenResponse`).
+### [`modules/karpenter`](./modules/karpenter)
+- Provisiona IAM Roles (Controller IRSA + Node Role + `aws_eks_access_entry` `EC2_LINUX`), tag `karpenter.sh/discovery` no Security Group do cluster, charts OCI (`karpenter-crd` e `karpenter` com afinidade para o Managed Node Group) e manifestos `EC2NodeClass` + `NodePool` totalmente parametrizáveis via `var.node_pool_config`.
 
-### `05-monitoring`
-- Consome os outputs do cluster via `terraform_remote_state` (`prod/cluster.tfstate`) e descobre as subnets privadas de observabilidade via tag `Purpose = "Observability"`.
-- **Node Exporter:** habilita o EKS Add-on oficial `prometheus-node-exporter` no cluster.
-- **Amazon Managed Prometheus (AMP):** cria o workspace `eks-express-prometheus` com envio de logs para o CloudWatch Log Group `/aws/prometheus/workspaces`.
-- **AMP Managed Scraper (`aws_prometheus_scraper`):** coleta métricas diretamente do cluster EKS usando as subnets de observabilidade e [`prometheus/scrape-config.yaml`](./05-monitoring/prometheus/scrape-config.yaml) (`scrape_interval: 30s`, job `pod_exporter` via `kubernetes_sd_configs`).
-- **Amazon Managed Grafana (AMG):** provisiona workspace `SERVICE_MANAGED` autenticado via `AWS_SSO`, conectado à VPC (Security Group do cluster + subnets de observabilidade) e associado à IAM Role `EKSExpressGrafanaWorkspaceRole` com a policy `AmazonPrometheusFullAccess`.
+### [`modules/monitoring`](./modules/monitoring)
+- Habilita o add-on `prometheus-node-exporter`, cria o workspace **Amazon Managed Prometheus** (com logs no CloudWatch), o **AMP Managed Scraper** (`scrape-config.yaml` via `templatefile` nas subnets de observabilidade) e o workspace **Amazon Managed Grafana** (`AWS_SSO`, `SERVICE_MANAGED`, `vpc_configuration` e IAM Role com `AmazonPrometheusFullAccess`).
 
 ---
 
@@ -154,63 +131,70 @@ eks-express/
 - [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) configurado com credenciais válidas
 - [`kubectl`](https://kubernetes.io/docs/tasks/tools/) para interação e testes no cluster
 - Conta AWS com:
-  - Bucket S3 já criado para armazenar os estados remotos (ajuste o campo `bucket` nos arquivos `main.tf` caso utilize seu próprio bucket)
+  - Bucket S3 criado para os estados remotos (ajuste o campo `bucket` em `backend.tf` e `foundation_state` se usar seu próprio bucket)
   - IAM Role configurada para `assume_role` (ARN + External ID)
-  - **AWS IAM Identity Center (AWS SSO)** habilitado (necessário para acesso ao Amazon Managed Grafana em `05-monitoring`)
-- Token de API da **Cloudflare** (para o External DNS em `02-cluster`)
+  - **AWS IAM Identity Center (AWS SSO)** habilitado para acesso ao Amazon Managed Grafana
+- Token de API da **Cloudflare** (para o External DNS em `02-platform`)
 
 ---
 
 ## Como Executar
 
 > [!WARNING]
-> Os arquivos `terraform.tfvars` estão listados no [`.gitignore`](./.gitignore) para evitar versionamento de segredos (ARNs, External IDs e tokens). Crie o `terraform.tfvars` localmente em cada módulo antes de rodar o Terraform. Use [`01-network/terraform.tfvars.example`](./01-network/terraform.tfvars.example) como referência para a camada de rede.
+> Os arquivos `terraform.tfvars` estão no [`.gitignore`](./.gitignore) para proteger segredos (ARNs, External IDs e tokens). Copie os arquivos `terraform.tfvars.example` em cada stack e preencha seus valores antes de executar.
 
-### 1. Provisionamento (em ordem)
-
-Execute os comandos abaixo sequencialmente em cada diretório (`00-backend` -> `01-network` -> `02-cluster` -> `03-karpenter-auto-scaling` -> `04-security` -> `05-monitoring`):
+### 1. Provisionar `01-foundation` (Rede + EKS + WAF)
 
 ```bash
-cd 00-backend
+cd environments/prod/01-foundation
+cp terraform.tfvars.example terraform.tfvars
+# Edite terraform.tfvars com seus valores
+
 terraform init
 terraform plan
 terraform apply
 ```
 
-Repita o mesmo fluxo para:
-1. `01-network`
-2. `02-cluster`
-3. `03-karpenter-auto-scaling`
-4. `04-security`
-5. `05-monitoring`
+### 2. Provisionar `02-platform` (Add-ons + Karpenter + Observabilidade)
 
-### 2. Configurar acesso ao cluster (`kubectl`)
+```bash
+cd ../02-platform
+cp terraform.tfvars.example terraform.tfvars
+# Edite terraform.tfvars com seus valores
+
+terraform init
+terraform plan
+terraform apply
+```
+
+### 3. Configurar acesso ao cluster (`kubectl`) e validar
 
 ```bash
 aws eks update-kubeconfig --region us-east-1 --name eks-express-cluster
 kubectl get nodes
-```
 
-### 3. Validar com os manifestos de exemplo
-
-```bash
 # Testar armazenamento persistente (AWS EBS CSI Driver)
-kubectl apply -f 02-cluster/samples/csi-sample-deployment.yaml
+kubectl apply -f examples/kubernetes/csi-sample-deployment.yaml
 
 # Testar ALB Controller + External DNS (ajuste o hostname conforme seu domínio)
-kubectl apply -f 02-cluster/samples/ingress-sample-deployment.yaml
+kubectl apply -f examples/kubernetes/ingress-sample-deployment.yaml
 
-# Testar provisionamento dinâmico de nós via Karpenter (ajuste réplicas se necessário)
-kubectl apply -f 03-karpenter-auto-scaling/karpenter.yaml
+# Testar provisionamento dinâmico de nós via Karpenter
+kubectl apply -f examples/kubernetes/karpenter.yaml
 ```
 
-### 4. Destruição (ordem inversa)
+### 4. Criando novos ambientes (ex.: `dev` ou `staging`)
 
-Para evitar falhas por dependências ou recursos órfãos (como ALBs, ENIs e volumes EBS), remova primeiro os manifestos de teste (`kubectl delete -f ...`) e destrua os módulos na ordem inversa:
+Para criar um novo ambiente reutilizando exatamente os mesmos módulos:
+1. Copie `environments/prod/` para `environments/dev/`.
+2. Atualize o `key` nos arquivos `backend.tf` (ex.: `dev/foundation.tfstate` e `dev/platform.tfstate`) e `foundation_state.key`.
+3. Ajuste `name_prefix`, `cluster_name`, `vpc_cidr` e tamanhos de instância nos `terraform.tfvars`.
 
-1. `05-monitoring` (`terraform destroy`)
-2. `04-security` (`terraform destroy`)
-3. `03-karpenter-auto-scaling` (`terraform destroy`)
-4. `02-cluster` (`terraform destroy`)
-5. `01-network` (`terraform destroy`)
-6. `00-backend` (`terraform destroy`)
+### 5. Destruição (ordem inversa)
+
+Remova primeiro os manifestos de teste (`kubectl delete -f examples/kubernetes/...`) e destrua as stacks na ordem inversa:
+
+```bash
+cd environments/prod/02-platform && terraform destroy
+cd ../01-foundation && terraform destroy
+```

@@ -74,7 +74,7 @@ a.node('TF', 40, 330, 110, 80, 'Terraform', 'IaC', 'iac')
 a.group(190, 80, 270, 780, 'Entrada e borda')
 a.node('DNS', 215, 130, 220, 80, 'DNS', 'Cloudflare ativo / Route 53 ref.', 'ok')
 a.node('ELB', 215, 290, 220, 80, 'Elastic Load Balancer', 'Ingress gerenciado', 'ok')
-a.node('WAF', 215, 470, 220, 80, 'AWS WAF', 'Web ACL · 04-security', 'ok')
+a.node('WAF', 215, 470, 220, 80, 'AWS WAF', 'Web ACL · modules/security-waf', 'ok')
 a.node('ACM', 215, 620, 220, 80, 'Certificate Manager', 'Referência (.example)', 'plan')
 a.group(400, 80, 0, 0, '') if False else None
 a.group(430+30, 80, 570, 640, 'Amazon EKS  v1.35')
@@ -84,14 +84,14 @@ a.group(730, 120, 250, 580, 'Add-ons / controllers')
 addons = [('METRICS','Metrics Server','Addon','ok'),('KARP','Karpenter','Helm · IRSA','ok'),
           ('EXTDNS','External DNS','Helm','ok'),('ALB','AWS LB Controller','Helm · IRSA','ok'),
           ('CSI','EBS CSI Driver','Addon · IRSA','ok'),('CNI','VPC CNI','Addon padrão','ok'),
-          ('NODEEXP','Node Exporter','Addon · 05-monitoring','ok')]
+          ('NODEEXP','Node Exporter','Addon · modules/monitoring','ok')]
 for i,(id,t,sb,k) in enumerate(addons):
     a.node(id, 750, 170+i*72, 210, 60, t, sb, k)
 a.group(1060, 80, 380, 170, 'Identidade e acesso')
 a.node('OIDC', 1090, 130, 320, 80, 'OIDC Provider', 'IAM / IRSA', 'ok')
 a.group(1060, 400, 380, 460, 'Observabilidade')
-a.node('AMG', 1090, 450, 320, 80, 'Managed Grafana', 'AWS SSO · 05-monitoring', 'ok')
-a.node('AMP', 1090, 580, 320, 80, 'Managed Prometheus', 'Scraper EKS · 05-monitoring', 'ok')
+a.node('AMG', 1090, 450, 320, 80, 'Managed Grafana', 'AWS SSO · modules/monitoring', 'ok')
+a.node('AMP', 1090, 580, 320, 80, 'Managed Prometheus', 'Scraper EKS · modules/monitoring', 'ok')
 a.node('CW', 1090, 730, 320, 80, 'CloudWatch', 'Logs Control Plane &amp; AMP', 'ok')
 a.edge('TF','r','DNS','l','irsa')
 a.edge('DNS','b','ELB','t','main'); a.edge('ELB','b','WAF','t','main'); a.edge('WAF','b','ACM','t','pl')
