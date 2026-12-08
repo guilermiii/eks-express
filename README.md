@@ -1,23 +1,24 @@
 # EKS Express
 
-[![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento%20(WIP)-yellow?style=flat-square)](#status-do-projeto)
+[![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen?style=flat-square)](#status-do-projeto)
 [![Terraform](https://img.shields.io/badge/Terraform-%3E%201.11.0-7B42BC?style=flat-square&logo=terraform&logoColor=white)](https://developer.hashicorp.com/terraform)
 [![AWS Provider](https://img.shields.io/badge/AWS%20Provider-~%3E%206.0-FF9900?style=flat-square&logo=amazonwebservices&logoColor=white)](https://registry.terraform.io/providers/hashicorp/aws/latest)
 [![Amazon EKS](https://img.shields.io/badge/Amazon%20EKS-v1.35-FF9900?style=flat-square&logo=amazoneks&logoColor=white)](https://aws.amazon.com/eks/)
 [![Karpenter](https://img.shields.io/badge/Autoscaling-Karpenter%20v1-326CE5?style=flat-square&logo=kubernetes&logoColor=white)](https://karpenter.sh/)
+[![AWS WAF](https://img.shields.io/badge/Security-AWS%20WAFv2-DD344C?style=flat-square&logo=amazonwebservices&logoColor=white)](https://aws.amazon.com/waf/)
+[![Observability](https://img.shields.io/badge/Observability-AMP%20%2B%20AMG-E6522C?style=flat-square&logo=prometheus&logoColor=white)](https://aws.amazon.com/prometheus/)
 
-> [!NOTE]
-> **Projeto em desenvolvimento (WIP):** A base de infraestrutura (Backend remoto, Rede/VPC, Cluster EKS com add-ons/controllers e Auto Scaling com Karpenter) já está implementada e funcional. Os módulos de **Segurança (`04-security`)** e **Observabilidade (Prometheus/Grafana)** estão previstos na arquitetura e serão adicionados nas próximas etapas.
+Repositório de Infraestrutura como Código (**IaC**) com **Terraform** para provisionamento modular e completo de um cluster **Amazon EKS** na AWS — cobrindo backend remoto, rede multi-AZ, cluster EKS com add-ons/controllers, auto scaling com **Karpenter**, borda de segurança com **AWS WAFv2** e stack de observabilidade gerenciada com **Amazon Managed Prometheus (AMP)** e **Amazon Managed Grafana (AMG)**.
 
-Repositório de Infraestrutura como Código (**IaC**) com **Terraform** para provisionamento modular de um cluster **Amazon EKS** na AWS, organizado em camadas independentes com estado remoto no **Amazon S3** e *state locking* nativo (`use_lockfile = true`).
+Organizado em 6 camadas independentes com estado remoto no **Amazon S3** e *state locking* nativo (`use_lockfile = true`).
 
 ---
 
-## Arquitetura e Diagramas Interativos
+## Arquitetura e Diagramas
 
 O desenho completo da arquitetura está versionado no arquivo [`EKS.drawio`](./EKS.drawio) (contendo as abas **`General`** e **`Network`** com ícones AWS e fluxos animados).
 
-Como o GitHub não permite `<iframe>` em arquivos Markdown, o diagrama está disponível de **duas formas interativas**:
+O diagrama pode ser explorado de **duas formas**:
 
 1. **Visualizador oficial do `diagrams.net` (arquivo `.drawio` original com animações, zoom, pan e alternância entre abas):**
 
@@ -26,7 +27,7 @@ Como o GitHub não permite `<iframe>` em arquivos Markdown, o diagrama está dis
    > [!TIP]
    > Também é possível abrir e editar [`EKS.drawio`](./EKS.drawio) localmente no [draw.io Desktop](https://www.drawio.com/) ou na extensão **Draw.io Integration** do VS Code.
 
-2. **Diagramas Mermaid interativos embutidos abaixo** (com controles nativos de **zoom e pan** diretamente no GitHub, diferenciando o que já está implementado em verde sólido e o que está planejado em laranja tracejado):
+2. **Diagramas SVG animados embutidos abaixo** (gerados por [`docs/img/generate.py`](./docs/img/generate.py)):
 
 ### Visão Geral (`General`)
 
@@ -35,9 +36,9 @@ Como o GitHub não permite `<iframe>` em arquivos Markdown, o diagrama está dis
 <sub>Versão estática: [architecture.jpg](docs/img/architecture.jpg)</sub>
 
 > **Legenda:**
-> - **Verde (borda sólida):** já provisionado no repositório.
-> - **Laranja (borda tracejada):** previsto na arquitetura alvo do `EKS.drawio` e ainda em desenvolvimento/planejamento.
-> - **Nota sobre DNS:** O diagrama `EKS.drawio` ilustra Route 53 como referência; na implementação atual (`02-cluster`), o **External DNS** está configurado com **Cloudflare**, e há arquivos de referência (`.example`) para **Route 53 + ACM**.
+> - **Verde (borda sólida):** provisionado no repositório (`00-backend` a `05-monitoring`).
+> - **Laranja (borda tracejada):** referência opcional disponível em arquivo `.example` (`02-cluster/aws-acm.tf.example` e `02-cluster/data.hosted-zone.tf.example`).
+> - **Nota sobre DNS:** O diagrama `EKS.drawio` ilustra Route 53 como referência; na implementação (`02-cluster`), o **External DNS** está configurado com **Cloudflare**, mantendo exemplos prontos para **Route 53 + ACM**.
 
 ---
 
@@ -47,14 +48,14 @@ Como o GitHub não permite `<iframe>` em arquivos Markdown, o diagrama está dis
 
 <sub>Versão estática: [network.jpg](docs/img/network.jpg)</sub>
 
-| Tabela de Rotas | Destino | Alvo |
-| :--- | :--- | :--- |
-| **Public Route Table** | `10.0.0.0/24` | `local` |
-| **Public Route Table** | `0.0.0.0/0` | `internet-gateway` |
-| **Private Route Table** | `10.0.0.0/24` | `local` |
-| **Private Route Table** | `0.0.0.0/0` | `nat-gateway` (por AZ) |
+| Tabela de Rotas | Subnets Associadas | Destino | Alvo |
+| :--- | :--- | :--- | :--- |
+| **Public Route Table** | Public Subnets (AZ `a` e `b`) | `10.0.0.0/24` | `local` |
+| **Public Route Table** | Public Subnets (AZ `a` e `b`) | `0.0.0.0/0` | `internet-gateway` |
+| **Private Route Table** | Private Subnets (EKS) + Private Observability Subnets (AZ `a` e `b`) | `10.0.0.0/24` | `local` |
+| **Private Route Table** | Private Subnets (EKS) + Private Observability Subnets (AZ `a` e `b`) | `0.0.0.0/0` | `nat-gateway` (por AZ) |
 
-> **Nota sobre CIDRs:** O diagrama acima reflete a divisão `/26` presente na aba `Network` do [`EKS.drawio`](./EKS.drawio). Os blocos CIDR são totalmente parametrizáveis via variável `vpc` — no arquivo [`01-network/terraform.tfvars.example`](./01-network/terraform.tfvars.example), por exemplo, utiliza-se uma divisão em subnets `/27`.
+> **Nota sobre CIDRs:** Os blocos CIDR são totalmente parametrizáveis via variável `vpc`. O diagrama acima reflete a divisão em subnets `/27` adotada em [`01-network/terraform.tfvars.example`](./01-network/terraform.tfvars.example) (2 públicas, 2 privadas para o EKS e 2 privadas dedicadas para Observabilidade dentro da VPC `10.0.0.0/24`).
 
 ---
 
@@ -63,11 +64,11 @@ Como o GitHub não permite `<iframe>` em arquivos Markdown, o diagrama está dis
 | Módulo / Camada | Diretório | Remote State (`S3 key`) | Status | Resumo |
 | :--- | :--- | :--- | :--- | :--- |
 | **Backend Remoto** | [`00-backend/`](./00-backend) | `prod/main.tfstate` | Concluído | Configuração base de backend S3 com criptografia, `use_lockfile = true` e `assume_role`. |
-| **Rede (VPC)** | [`01-network/`](./01-network) | `prod/network.tfstate` | Concluído | VPC, 2 subnets públicas, 2 privadas (2 AZs), IGW, NAT Gateways + EIPs, Route Tables e tags EKS/Karpenter. |
-| **Cluster EKS** | [`02-cluster/`](./02-cluster) | `prod/cluster.tfstate` | Concluído | EKS v1.35, Control Plane logs, Access Entry, Node Group AL2023, OIDC/IRSA, Metrics Server, EBS CSI, ALB Controller e External DNS (Cloudflare). |
+| **Rede (VPC)** | [`01-network/`](./01-network) | `prod/network.tfstate` | Concluído | VPC, 2 subnets públicas, 2 privadas (EKS) e 2 privadas de observabilidade (2 AZs), IGW, NAT Gateways + EIPs, Route Tables e tags EKS/Karpenter/Purpose. |
+| **Cluster EKS** | [`02-cluster/`](./02-cluster) | `prod/cluster.tfstate` | Concluído | EKS v1.35 (integrado às subnets privadas e de observabilidade), Control Plane logs, Access Entry, Node Group AL2023, OIDC/IRSA, Metrics Server, EBS CSI, ALB Controller e External DNS (Cloudflare). |
 | **Auto Scaling** | [`03-karpenter-auto-scaling/`](./03-karpenter-auto-scaling) | `prod/karpenter.tfstate` | Concluído | Karpenter CRDs + Controller via Helm OCI, IAM (Controller IRSA + Node Role), `EC2NodeClass` e `NodePool` (Spot/On-Demand + consolidação). |
-| **Segurança** | [`04-security/`](./04-security) | — | Em andamento | Diretório criado; previsto para regras de AWS WAF, TLS/ACM e hardening. |
-| **Observabilidade** | — | — | Planejado | Prometheus Node Exporter, Amazon Managed Prometheus e Amazon Managed Grafana (conforme `EKS.drawio`). |
+| **Segurança** | [`04-security/`](./04-security) | `prod/security.tfstate` | Concluído | AWS WAFv2 Web ACL (`REGIONAL`) com filtro geográfico (BR), 5 grupos gerenciados AWS, pipeline de labels (`nsse:suspicious:request`) e resposta `403` customizada em JSON. |
+| **Observabilidade** | [`05-monitoring/`](./05-monitoring) | `prod/monitoring.tfstate` | Concluído | EKS Add-on `prometheus-node-exporter`, Amazon Managed Prometheus (workspace + logs CloudWatch + EKS Managed Scraper) e Amazon Managed Grafana (AWS SSO + VPC + IAM). |
 
 ---
 
@@ -76,7 +77,7 @@ Como o GitHub não permite `<iframe>` em arquivos Markdown, o diagrama está dis
 ```text
 eks-express/
 ├── 00-backend/                      # Configuração base de backend S3 e provider AWS
-├── 01-network/                      # VPC, Subnets, IGW, NAT Gateways, EIPs e Route Tables
+├── 01-network/                      # VPC, Subnets (públicas, EKS e observabilidade), IGW, NAT Gateways, EIPs e Route Tables
 │   └── terraform.tfvars.example     # Exemplo de variáveis de rede
 ├── 02-cluster/                      # Cluster EKS, Node Group, OIDC/IRSA, Add-ons e Helm Charts
 │   ├── aws-acm.tf.example           # Exemplo de certificado ACM + validação DNS no Route 53
@@ -86,7 +87,11 @@ eks-express/
 │       └── ingress-sample-deployment.yaml
 ├── 03-karpenter-auto-scaling/       # Karpenter (CRDs, Controller, IAM, EC2NodeClass e NodePool)
 │   └── karpenter.yaml               # Deployment de exemplo para testar provisionamento de nós
-├── 04-security/                     # Módulo de segurança (em desenvolvimento)
+├── 04-security/                     # AWS WAFv2 Web ACL (geo-blocking, AWS Managed Rules e resposta 403 customizada)
+├── 05-monitoring/                   # Node Exporter, Amazon Managed Prometheus, Scraper EKS e Amazon Managed Grafana
+│   └── prometheus/
+│       └── scrape-config.yaml       # Configuração de scrape de pods para o AMP Managed Scraper
+├── docs/img/                        # Script gerador e diagramas SVG/JPG de arquitetura e rede
 ├── EKS.drawio                       # Diagrama fonte da arquitetura (abas General e Network)
 └── README.md
 ```
@@ -101,14 +106,15 @@ eks-express/
 - Autentica na AWS via `assume_role` com `role_arn` e `external_id`, aplicando `default_tags` em todos os recursos.
 
 ### `01-network`
-- Provisiona a **VPC**, **Internet Gateway**, **Elastic IPs**, **NAT Gateways** (um por subnet pública), **Route Tables** públicas e privadas e subnets distribuídas em 2 Availability Zones.
-- Aplica automaticamente as tags exigidas pelo EKS e Karpenter:
+- Provisiona a **VPC**, **Internet Gateway**, **Elastic IPs**, **NAT Gateways** (um por subnet pública), **Route Tables** públicas e privadas e 6 subnets distribuídas em 2 Availability Zones (2 públicas, 2 privadas para o EKS e 2 privadas dedicadas para Observabilidade).
+- Aplica automaticamente as tags exigidas pelo EKS, Karpenter e descoberta de subnets:
   - Subnets públicas: `kubernetes.io/role/elb = "1"`
-  - Subnets privadas: `kubernetes.io/role/internal-elb = "1"` e `karpenter.sh/discovery = "eks-express-cluster"`
+  - Subnets privadas (EKS): `kubernetes.io/role/internal-elb = "1"`, `karpenter.sh/discovery = "eks-express-cluster"` e `Purpose = "eks-express"`
+  - Subnets privadas (Observabilidade): `Purpose = "Observability"` (associadas à Private Route Table para saída via NAT Gateway)
 - Exporta `vpc_id`, `internet_gateway_id`, `public_subnet_ids`, `private_subnet_ids`, `public_route_table_id` e `private_route_table_ids`.
 
 ### `02-cluster`
-- **EKS Cluster (`eks-express-cluster`, v1.35):** implantado nas subnets privadas com logs do Control Plane enviados ao CloudWatch (`api`, `audit`, `authenticator`, `controllerManager`, `scheduler`).
+- **EKS Cluster (`eks-express-cluster`, v1.35):** implantado nas subnets privadas (EKS + Observabilidade) com logs do Control Plane enviados ao CloudWatch (`api`, `audit`, `authenticator`, `controllerManager`, `scheduler`), exportando `name`, `arn`, `id`, `endpoint`, `certificate_authority`, `oidc_url`, `oidc_arn`, `security_group` e `nodegroup_name`.
 - **Autenticação e Acesso:** `API_AND_CONFIG_MAP` com `bootstrap_cluster_creator_admin_permissions = true` e `aws_eks_access_entry` associando `AmazonEKSClusterAdminPolicy` ao `var.admin_principal_arn`.
 - **Managed Node Group (`eks-express-node-group`):** 3 instâncias `t3.small` (`ON_DEMAND`, AMI `AL2023_x86_64_STANDARD`), servindo de base estável para controllers críticos (como o próprio Karpenter).
 - **OIDC & IRSA:** cria o Identity Provider OIDC do cluster para concessão de permissões IAM granulares via ServiceAccount.
@@ -125,6 +131,21 @@ eks-express/
   - **`EC2NodeClass` (`default`):** seleciona `al2023@latest`, subnets e security groups via tag `karpenter.sh/discovery`.
   - **`NodePool` (`default`):** arquitetura `amd64`, capacidade `spot` e `on-demand`, famílias `c`, `m`, `r`, `t` (geração `> 2`) e consolidação automática `WhenEmptyOrUnderutilized` após `1m`.
 
+### `04-security`
+- Provisiona uma **AWS WAFv2 Web ACL** (`waf-eks-express-webacl`, escopo `REGIONAL`) com ação padrão `allow` e métricas/requisições amostradas habilitadas no CloudWatch.
+- Implementa uma pipeline de inspeção baseada em **labels**:
+  - `00-CountryChecker` (prioridade `1`): marca requisições fora do Brasil (`BR`) com o label `nsse:suspicious:request`.
+  - 5 grupos gerenciados AWS avaliados em modo `count` (prioridades `2` a `6`): `AWSManagedRulesAmazonIpReputationList`, `AWSManagedRulesAnonymousIpList`, `AWSManagedRulesSQLiRuleSet`, `AWSManagedRulesBotControlRuleSet` e `AWSManagedRulesCommonRuleSet`.
+  - `98-SuspiciousRequestFlagger` (prioridade `98`): captura qualquer label do namespace `awswaf:managed:aws:` e consolida em `nsse:suspicious:request`.
+  - `99-CustomForbiddenResponse` (prioridade `99`): bloqueia requisições marcadas com `nsse:suspicious:request` retornando HTTP `403` com corpo JSON customizado (`403-CustomForbiddenResponse`).
+
+### `05-monitoring`
+- Consome os outputs do cluster via `terraform_remote_state` (`prod/cluster.tfstate`) e descobre as subnets privadas de observabilidade via tag `Purpose = "Observability"`.
+- **Node Exporter:** habilita o EKS Add-on oficial `prometheus-node-exporter` no cluster.
+- **Amazon Managed Prometheus (AMP):** cria o workspace `eks-express-prometheus` com envio de logs para o CloudWatch Log Group `/aws/prometheus/workspaces`.
+- **AMP Managed Scraper (`aws_prometheus_scraper`):** coleta métricas diretamente do cluster EKS usando as subnets de observabilidade e [`prometheus/scrape-config.yaml`](./05-monitoring/prometheus/scrape-config.yaml) (`scrape_interval: 30s`, job `pod_exporter` via `kubernetes_sd_configs`).
+- **Amazon Managed Grafana (AMG):** provisiona workspace `SERVICE_MANAGED` autenticado via `AWS_SSO`, conectado à VPC (Security Group do cluster + subnets de observabilidade) e associado à IAM Role `EKSExpressGrafanaWorkspaceRole` com a policy `AmazonPrometheusFullAccess`.
+
 ---
 
 ## Pré-requisitos
@@ -135,6 +156,7 @@ eks-express/
 - Conta AWS com:
   - Bucket S3 já criado para armazenar os estados remotos (ajuste o campo `bucket` nos arquivos `main.tf` caso utilize seu próprio bucket)
   - IAM Role configurada para `assume_role` (ARN + External ID)
+  - **AWS IAM Identity Center (AWS SSO)** habilitado (necessário para acesso ao Amazon Managed Grafana em `05-monitoring`)
 - Token de API da **Cloudflare** (para o External DNS em `02-cluster`)
 
 ---
@@ -146,7 +168,7 @@ eks-express/
 
 ### 1. Provisionamento (em ordem)
 
-Execute os comandos abaixo sequencialmente em cada diretório (`00-backend` -> `01-network` -> `02-cluster` -> `03-karpenter-auto-scaling`):
+Execute os comandos abaixo sequencialmente em cada diretório (`00-backend` -> `01-network` -> `02-cluster` -> `03-karpenter-auto-scaling` -> `04-security` -> `05-monitoring`):
 
 ```bash
 cd 00-backend
@@ -159,6 +181,8 @@ Repita o mesmo fluxo para:
 1. `01-network`
 2. `02-cluster`
 3. `03-karpenter-auto-scaling`
+4. `04-security`
+5. `05-monitoring`
 
 ### 2. Configurar acesso ao cluster (`kubectl`)
 
@@ -184,15 +208,9 @@ kubectl apply -f 03-karpenter-auto-scaling/karpenter.yaml
 
 Para evitar falhas por dependências ou recursos órfãos (como ALBs, ENIs e volumes EBS), remova primeiro os manifestos de teste (`kubectl delete -f ...`) e destrua os módulos na ordem inversa:
 
-1. `03-karpenter-auto-scaling` (`terraform destroy`)
-2. `02-cluster` (`terraform destroy`)
-3. `01-network` (`terraform destroy`)
-4. `00-backend` (`terraform destroy`)
-
----
-
-## Próximos Passos
-
-- [ ] Implementar o módulo [`04-security/`](./04-security) (AWS WAF para filtragem de requisições no ALB e provisionamento de certificados TLS com ACM).
-- [ ] Adicionar stack de Observabilidade prevista no [`EKS.drawio`](./EKS.drawio) (**Prometheus Node Exporter**, **Amazon Managed Prometheus** e **Amazon Managed Grafana**).
-- [ ] Adicionar arquivos `terraform.tfvars.example` para os demais módulos (`00-backend`, `02-cluster` e `03-karpenter-auto-scaling`).
+1. `05-monitoring` (`terraform destroy`)
+2. `04-security` (`terraform destroy`)
+3. `03-karpenter-auto-scaling` (`terraform destroy`)
+4. `02-cluster` (`terraform destroy`)
+5. `01-network` (`terraform destroy`)
+6. `00-backend` (`terraform destroy`)

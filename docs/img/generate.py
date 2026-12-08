@@ -62,7 +62,7 @@ class Svg:
         open(os.path.join(OUT, name), 'w').write(svg)
 
 def legend(s, x, y):
-    for i,(k,l) in enumerate([('ok','Implementado'),('plan','Planejado'),('iac','IaC')]):
+    for i,(k,l) in enumerate([('ok','Implementado'),('plan','Opcional / Ref.'),('iac','IaC')]):
         f,st,_,d = COL[k]
         s.p.append(f'<rect x="{x+i*170}" y="{y}" width="26" height="18" rx="5" fill="{f}" stroke="{st}" stroke-width="2" {d}/>')
         s.p.append(f'<text class="s" x="{x+i*170+36}" y="{y+14}" fill="#334155" style="opacity:1;font-size:14px">{l}</text>')
@@ -74,8 +74,8 @@ a.node('TF', 40, 330, 110, 80, 'Terraform', 'IaC', 'iac')
 a.group(190, 80, 270, 780, 'Entrada e borda')
 a.node('DNS', 215, 130, 220, 80, 'DNS', 'Cloudflare ativo / Route 53 ref.', 'ok')
 a.node('ELB', 215, 290, 220, 80, 'Elastic Load Balancer', 'Ingress gerenciado', 'ok')
-a.node('WAF', 215, 470, 220, 80, 'AWS WAF', 'Request filtering (04-security)', 'plan')
-a.node('ACM', 215, 620, 220, 80, 'Certificate Manager', 'Exemplo / planejado', 'plan')
+a.node('WAF', 215, 470, 220, 80, 'AWS WAF', 'Web ACL · 04-security', 'ok')
+a.node('ACM', 215, 620, 220, 80, 'Certificate Manager', 'Referência (.example)', 'plan')
 a.group(400, 80, 0, 0, '') if False else None
 a.group(430+30, 80, 570, 640, 'Amazon EKS  v1.35')
 a.node('EKS', 490, 160, 210, 80, 'EKS Control Plane', '', 'ok')
@@ -84,17 +84,17 @@ a.group(730, 120, 250, 580, 'Add-ons / controllers')
 addons = [('METRICS','Metrics Server','Addon','ok'),('KARP','Karpenter','Helm · IRSA','ok'),
           ('EXTDNS','External DNS','Helm','ok'),('ALB','AWS LB Controller','Helm · IRSA','ok'),
           ('CSI','EBS CSI Driver','Addon · IRSA','ok'),('CNI','VPC CNI','Addon padrão','ok'),
-          ('NODEEXP','Node Exporter','Planejado','plan')]
+          ('NODEEXP','Node Exporter','Addon · 05-monitoring','ok')]
 for i,(id,t,sb,k) in enumerate(addons):
     a.node(id, 750, 170+i*72, 210, 60, t, sb, k)
 a.group(1060, 80, 380, 170, 'Identidade e acesso')
 a.node('OIDC', 1090, 130, 320, 80, 'OIDC Provider', 'IAM / IRSA', 'ok')
 a.group(1060, 400, 380, 460, 'Observabilidade')
-a.node('AMG', 1090, 450, 320, 80, 'Managed Grafana', 'Planejado', 'plan')
-a.node('AMP', 1090, 580, 320, 80, 'Managed Prometheus', 'Planejado', 'plan')
-a.node('CW', 1090, 730, 320, 80, 'CloudWatch', 'Logs do control plane', 'ok')
+a.node('AMG', 1090, 450, 320, 80, 'Managed Grafana', 'AWS SSO · 05-monitoring', 'ok')
+a.node('AMP', 1090, 580, 320, 80, 'Managed Prometheus', 'Scraper EKS · 05-monitoring', 'ok')
+a.node('CW', 1090, 730, 320, 80, 'CloudWatch', 'Logs Control Plane &amp; AMP', 'ok')
 a.edge('TF','r','DNS','l','irsa')
-a.edge('DNS','b','ELB','t','main'); a.edge('ELB','b','WAF','t','pl'); a.edge('WAF','b','ACM','t','pl')
+a.edge('DNS','b','ELB','t','main'); a.edge('ELB','b','WAF','t','main'); a.edge('WAF','b','ACM','t','pl')
 a.edge('ELB','r','EKS','l','main'); a.edge('EKS','b','NODES','t','main')
 def cy(i): return 170+i*72+30
 a.p.append(f'<path d="M715,425 V{cy(0)} M715,425 V{cy(6)}" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>')
@@ -107,29 +107,32 @@ for i in irsa: a.p.append(f'<path d="M960,{cy(i)} H1020" class="flow irsa"/>')
 a.p.append('<path d="M1020,170 H1090" class="flow irsa"/>')
 a.p.append('<text class="s" x="1040" y="160" fill="#6d28d9" style="font-weight:700;opacity:1">IRSA</text>')
 a.edge('NODES','b','CW','l','soft', bend='595,860 900,860')
-a.edge('CW','t','AMP','b','pl'); a.edge('AMG','b','AMP','t','pl')
+a.edge('CW','t','AMP','b','main'); a.edge('AMG','b','AMP','t','main')
 a.save('architecture.svg')
 
 # ---------------- Rede ----------------
-n = Svg(1300, 940, 'EKS Express — Topologia de rede')
+n = Svg(1300, 1060, 'EKS Express — Topologia de rede')
 n.dy=40
 n.node('NET',520,35,260,56,'Internet','','net')
-n.group(40, 130, 1220, 740, 'AWS Cloud · us-east-1', '#93c5fd')
-n.group(70, 175, 1160, 475, 'VPC · 10.0.0.0/24 · 256 IPs', '#60a5fa')
-n.node('NET', 520, 70, 260, 52, 'Internet', '', 'net') if False else None
+n.group(40, 130, 1220, 860, 'AWS Cloud · us-east-1', '#93c5fd')
+n.group(70, 175, 1160, 595, 'VPC · 10.0.0.0/24 · 256 IPs', '#60a5fa')
 n.node('IGW', 505, 215, 290, 70, 'Internet Gateway', '', 'net')
 for i,(az,x) in enumerate([('A',100),('B',680)]):
-    n.group(x, 320, 520, 315, f'Availability Zone {az}', right=True)
+    n.group(x, 320, 520, 430, f'Availability Zone {az}', right=True)
     sfx = 'a' if i==0 else 'b'
-    o = i*64
-    n.node(f'PUB{i}', x+25, 360, 220, 100, 'Public subnet', f'10.0.0.{o}/26', 'pub')
-    n.node(f'NAT{i}', x+275, 365, 220, 90, f'NAT Gateway 1{sfx}', '+ Elastic IP', 'net')
-    n.node(f'PRIV{i}', x+25, 505, 470, 100, 'Private subnet (EKS nodes)', f'10.0.0.{128+o}/26', 'priv')
-n.group(70, 670, 1160, 170, 'Route tables')
-n.node('RTPUB', 100, 715, 540, 95, 'Public route table', '10.0.0.0/24 → local  ·  0.0.0.0/0 → igw', 'pub')
-n.node('RTPRIV', 660, 715, 540, 95, 'Private route table', '10.0.0.0/24 → local  ·  0.0.0.0/0 → nat-gateway', 'priv')
+    pub_cidr = '10.0.0.0/27' if i==0 else '10.0.0.64/27'
+    priv_cidr = '10.0.0.32/27' if i==0 else '10.0.0.96/27'
+    obs_cidr = '10.0.0.128/27' if i==0 else '10.0.0.160/27'
+    n.node(f'PUB{i}', x+25, 360, 220, 95, 'Public subnet', pub_cidr, 'pub')
+    n.node(f'NAT{i}', x+275, 365, 220, 85, f'NAT Gateway 1{sfx}', '+ Elastic IP', 'net')
+    n.node(f'PRIV{i}', x+25, 495, 470, 95, 'Private subnet (EKS nodes)', f'{priv_cidr} · Purpose=eks-express', 'priv')
+    n.node(f'OBS{i}', x+25, 625, 470, 95, 'Private Observability subnet', f'{obs_cidr} · Purpose=Observability', 'ok')
+n.group(70, 790, 1160, 170, 'Route tables')
+n.node('RTPUB', 100, 835, 540, 95, 'Public route table', '10.0.0.0/24 → local  ·  0.0.0.0/0 → igw', 'pub')
+n.node('RTPRIV', 660, 835, 540, 95, 'Private route table (EKS + Observability)', '10.0.0.0/24 → local  ·  0.0.0.0/0 → nat-gateway', 'priv')
 n.edge('NET','b','IGW','t','main'); n.edge('IGW','b','PUB0','t','main'); n.edge('IGW','b','PUB1','t','main')
 for i in (0,1):
     n.edge(f'PUB{i}','r',f'NAT{i}','l','main'); n.edge(f'NAT{i}','b',f'PRIV{i}','t','main')
+    n.edge(f'PRIV{i}','b',f'OBS{i}','t','soft')
 n.save('network.svg')
 print('ok')
