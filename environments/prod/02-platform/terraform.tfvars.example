@@ -1,0 +1,37 @@
+region = "us-east-1"
+
+tags = {
+  Project     = "eks-express"
+  Environment = "production"
+  ManagedBy   = "terraform"
+}
+
+assume_role = {
+  arn         = "arn:aws:iam::123456789012:role/terraform-execution-role"
+  external_id = "your-external-id"
+}
+
+foundation_state = {
+  bucket = "eks-express-guilermiii"
+  key    = "prod/foundation.tfstate"
+  region = "us-east-1"
+}
+
+enable_alb_controller        = true
+alb_controller_chart_version = "3.6.3"
+
+enable_external_dns        = true
+external_dns_chart_version = "1.16.1"
+
+cloudflare = {
+  api_token = "your-cloudflare-api-token"
+  email     = "you@example.com"
+  domain    = "example.com"
+}
+
+enable_karpenter  = true
+karpenter_version = "1.3.0"
+
+enable_monitoring          = true
+prometheus_workspace_alias = "eks-express-prometheus"
+prometheus_scrape_interval = "30s"

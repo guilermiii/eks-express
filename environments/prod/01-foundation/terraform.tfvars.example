@@ -1,0 +1,69 @@
+region = "us-east-1"
+
+tags = {
+  Project     = "eks-express"
+  Environment = "production"
+  ManagedBy   = "terraform"
+}
+
+assume_role = {
+  arn         = "arn:aws:iam::123456789012:role/terraform-execution-role"
+  external_id = "your-external-id"
+}
+
+name_prefix = "eks-express-prod"
+vpc_cidr    = "10.0.0.0/24"
+
+public_subnets = {
+  "us-east-1a" = {
+    cidr_block              = "10.0.0.0/27"
+    availability_zone       = "us-east-1a"
+    map_public_ip_on_launch = true
+  }
+  "us-east-1b" = {
+    cidr_block              = "10.0.0.64/27"
+    availability_zone       = "us-east-1b"
+    map_public_ip_on_launch = true
+  }
+}
+
+private_subnets = {
+  "us-east-1a" = {
+    cidr_block        = "10.0.0.32/27"
+    availability_zone = "us-east-1a"
+  }
+  "us-east-1b" = {
+    cidr_block        = "10.0.0.96/27"
+    availability_zone = "us-east-1b"
+  }
+}
+
+observability_subnets = {
+  "us-east-1a" = {
+    cidr_block        = "10.0.0.128/27"
+    availability_zone = "us-east-1a"
+  }
+  "us-east-1b" = {
+    cidr_block        = "10.0.0.160/27"
+    availability_zone = "us-east-1b"
+  }
+}
+
+cluster_name        = "eks-express-cluster"
+cluster_version     = "1.35"
+admin_principal_arn = "arn:aws:iam::123456789012:user/admin"
+
+node_group = {
+  name            = "eks-express-node-group"
+  instance_types  = ["t3.small"]
+  capacity_type   = "ON_DEMAND"
+  ami_type        = "AL2023_x86_64_STANDARD"
+  desired_size    = 3
+  max_size        = 3
+  min_size        = 3
+  max_unavailable = 1
+}
+
+enable_waf                = true
+waf_name                  = "waf-eks-express-webacl"
+waf_allowed_country_codes = ["BR"]
