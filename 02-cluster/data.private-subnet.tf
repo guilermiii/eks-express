@@ -8,4 +8,8 @@ data "aws_subnets" "private" {
     name   = "tag:Project"
     values = ["eks-express"]
   }
+  filter {
+    name   = "tag:Purpose"
+    values = ["eks-express"]
+  }
 }

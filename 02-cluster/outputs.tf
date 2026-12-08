@@ -2,6 +2,7 @@ output "eks_cluster" {
     value = {
         certificate_authority = aws_eks_cluster.this.certificate_authority[0].data
         name = aws_eks_cluster.this.name
+        arn = aws_eks_cluster.this.arn
         id = aws_eks_cluster.this.id
         endpoint = aws_eks_cluster.this.endpoint
         oidc_url = aws_eks_cluster.this.identity[0].oidc[0].issuer
