@@ -40,6 +40,7 @@ metadata:
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
     external-dns.alpha.kubernetes.io/hostname: "eks.guilherme.dpdns.org"
     external-dns.alpha.kubernetes.io/cloudflare-proxied: "true"
+    alb.ingress.kubernetes.io/wafv2-acl-arn: arn:aws:wafv2:us-east-1:034797416371:regional/webacl/waf-eks-express-webacl/d514f87b-8949-4a6e-863c-ca669eab68c2
 spec:
   ingressClassName: alb
   rules:
