@@ -43,6 +43,13 @@ variable "vpc" {
       availability_zone       = string
       map_public_ip_on_launch = bool
     }))
+    private_observability_subnets = list(object({
+      name                    = string
+      cidr_block              = string
+      availability_zone       = string
+      map_public_ip_on_launch = bool
+    }))
+
   })
 }
 
