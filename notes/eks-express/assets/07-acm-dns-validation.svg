@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" width="1080" height="420"><title>Validação Automática de Certificado TLS (ACM + Route 53)</title><style>
+  svg { cursor: grab; user-select: none; }
+  svg.grabbing { cursor: grabbing; }
+  text { font-family: Inter, "DejaVu Sans", "Segoe UI", Arial, sans-serif; }
+  .h1 { font-size: 23px; font-weight: 700; fill: #0f172a; }
+  .sub { font-size: 13px; fill: #64748b; }
+  .grp-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; fill: #64748b; }
+  .t { font-size: 15px; font-weight: 700; }
+  .s { font-size: 12px; opacity: 0.85; }
+  .mono { font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 12px; }
+  .badge-t { font-size: 11px; font-weight: 700; }
+  .hint { font-size: 10.5px; fill: #94a3b8; }
+  .card { transition: filter 0.18s ease, transform 0.18s ease; }
+  .card:hover { filter: url(#sh-hover); }
+  .flow { fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-dasharray: 6 7; animation: fl 1.2s linear infinite; }
+  .solid { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+  @keyframes fl { to { stroke-dashoffset: -13; } }
+</style><defs>
+  <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.15" fill="#cbd5e1" opacity="0.65"/>
+  </pattern>
+  <filter id="sh" x="-8%" y="-10%" width="116%" height="128%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/>
+  </filter>
+  <filter id="sh-hover" x="-10%" y="-12%" width="120%" height="134%">
+    <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.14"/>
+  </filter>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+  </marker>
+  <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#10b981"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+  </marker>
+  <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6366f1"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+  </marker>
+  <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e11d48"/>
+  </marker>
+</defs>
+<rect width="1080" height="420" fill="#f8fafc"/>
+<rect width="1080" height="420" fill="url(#dots)"/>
+<text class="h1" x="34" y="42">Validação Automática de Certificado TLS (ACM + Route 53)</text>
+<text class="sub" x="34" y="64">Todo o ciclo de emissão e validação DNS automatizado via Terraform (aws_acm_certificate)</text>
+<g class="card" filter="url(#sh)">
+<rect x="40" y="155" width="220" height="115" rx="13" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+<circle cx="58" cy="173" r="12" fill="#3b82f6"/>
+<text class="badge-t" x="58" y="177" text-anchor="middle" fill="#ffffff">1</text>
+<text class="t" x="150.0" y="183" text-anchor="middle" fill="#1e3a8a">aws_acm_certificate</text>
+<text class="s" x="150.0" y="204" text-anchor="middle" fill="#1e3a8a">domain_name = var.domain</text>
+<text class="s" x="150.0" y="222" text-anchor="middle" fill="#1e3a8a">validation_method = "DNS"</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="315" y="155" width="245" height="115" rx="13" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+<circle cx="333" cy="173" r="12" fill="#6366f1"/>
+<text class="badge-t" x="333" y="177" text-anchor="middle" fill="#ffffff">2</text>
+<text class="t" x="437.5" y="183" text-anchor="middle" fill="#312e81">aws_route53_record</text>
+<text class="s" x="437.5" y="204" text-anchor="middle" fill="#312e81">Cria registro CNAME de validação</text>
+<text class="s" x="437.5" y="222" text-anchor="middle" fill="#312e81">na Public Hosted Zone (TTL 60s)</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="615" y="155" width="235" height="115" rx="13" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+<circle cx="633" cy="173" r="12" fill="#f59e0b"/>
+<text class="badge-t" x="633" y="177" text-anchor="middle" fill="#ffffff">3</text>
+<text class="t" x="732.5" y="183" text-anchor="middle" fill="#78350f">acm_certificate_validation</text>
+<text class="s" x="732.5" y="204" text-anchor="middle" fill="#78350f">Aguarda propagação do CNAME</text>
+<text class="s" x="732.5" y="222" text-anchor="middle" fill="#78350f">e confirma posse do domínio</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="900" y="155" width="145" height="115" rx="13" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+<circle cx="918" cy="173" r="12" fill="#10b981"/>
+<text class="badge-t" x="918" y="177" text-anchor="middle" fill="#ffffff">4</text>
+<text class="t" x="972.5" y="183" text-anchor="middle" fill="#065f46">Certificado</text>
+<text class="s" x="972.5" y="204" text-anchor="middle" fill="#065f46">Status: Issued</text>
+<text class="s" x="972.5" y="222" text-anchor="middle" fill="#065f46">RSA 2048 · TLS</text>
+</g>
+<path d="M 260,212 H 315" class="flow" stroke="#2563eb" marker-end="url(#arr-blue)"/>
+<path d="M 560,212 H 615" class="flow" stroke="#6366f1" marker-end="url(#arr-indigo)"/>
+<path d="M 850,212 H 900" class="flow" stroke="#10b981" marker-end="url(#arr-emerald)"/>
+<rect x="40" y="325" width="1005" height="36" rx="18.0" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/><text class="badge-t" x="542.5" y="347.0" text-anchor="middle" fill="#065f46">Resultado: registro CNAME criado no Route 53 + Certificado ACM com status Issued pronto para o ALB HTTPS</text>
+<text class="hint" x="1056" y="406" text-anchor="end">Scroll: zoom · Arrastar: pan · Duplo-clique: reset</text>
+<script><![CDATA[
+(function(){
+  const svg = document.currentScript.ownerSVGElement;
+  if (!svg) return;
+  const orig = svg.getAttribute('viewBox').split(' ').map(Number);
+  let vb = [...orig], dragging = false, start = {x:0, y:0};
+  const setVB = () => svg.setAttribute('viewBox', vb.map(n => n.toFixed(1)).join(' '));
+  svg.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = svg.getBoundingClientRect();
+    const mx = (e.clientX - r.left) / r.width;
+    const my = (e.clientY - r.top) / r.height;
+    const f = e.deltaY > 0 ? 1.12 : 0.89;
+    const nw = Math.min(orig[2]*2.2, Math.max(orig[2]*0.3, vb[2]*f));
+    const nh = Math.min(orig[3]*2.2, Math.max(orig[3]*0.3, vb[3]*f));
+    vb[0] += (vb[2] - nw) * mx;
+    vb[1] += (vb[3] - nh) * my;
+    vb[2] = nw; vb[3] = nh;
+    setVB();
+  }, {passive: false});
+  svg.addEventListener('mousedown', e => { dragging = true; svg.classList.add('grabbing'); start = {x: e.clientX, y: e.clientY}; });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const r = svg.getBoundingClientRect();
+    vb[0] -= (e.clientX - start.x) * (vb[2] / r.width);
+    vb[1] -= (e.clientY - start.y) * (vb[3] / r.height);
+    start = {x: e.clientX, y: e.clientY};
+    setVB();
+  });
+  window.addEventListener('mouseup', () => { dragging = false; svg.classList.remove('grabbing'); });
+  svg.addEventListener('dblclick', () => { vb = [...orig]; setVB(); });
+})();
+]]></script>
+</svg>

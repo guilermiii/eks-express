@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 540" width="1140" height="540"><title>AWS WAFv2 — Pipeline de Regras (Web ACL) &amp; Orçamento WCU</title><style>
+  svg { cursor: grab; user-select: none; }
+  svg.grabbing { cursor: grabbing; }
+  text { font-family: Inter, "DejaVu Sans", "Segoe UI", Arial, sans-serif; }
+  .h1 { font-size: 23px; font-weight: 700; fill: #0f172a; }
+  .sub { font-size: 13px; fill: #64748b; }
+  .grp-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; fill: #64748b; }
+  .t { font-size: 15px; font-weight: 700; }
+  .s { font-size: 12px; opacity: 0.85; }
+  .mono { font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 12px; }
+  .badge-t { font-size: 11px; font-weight: 700; }
+  .hint { font-size: 10.5px; fill: #94a3b8; }
+  .card { transition: filter 0.18s ease, transform 0.18s ease; }
+  .card:hover { filter: url(#sh-hover); }
+  .flow { fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-dasharray: 6 7; animation: fl 1.2s linear infinite; }
+  .solid { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+  @keyframes fl { to { stroke-dashoffset: -13; } }
+</style><defs>
+  <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.15" fill="#cbd5e1" opacity="0.65"/>
+  </pattern>
+  <filter id="sh" x="-8%" y="-10%" width="116%" height="128%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/>
+  </filter>
+  <filter id="sh-hover" x="-10%" y="-12%" width="120%" height="134%">
+    <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.14"/>
+  </filter>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+  </marker>
+  <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#10b981"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+  </marker>
+  <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6366f1"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+  </marker>
+  <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e11d48"/>
+  </marker>
+</defs>
+<rect width="1140" height="540" fill="#f8fafc"/>
+<rect width="1140" height="540" fill="url(#dots)"/>
+<text class="h1" x="34" y="42">AWS WAFv2 — Pipeline de Regras (Web ACL) &amp; Orçamento WCU</text>
+<text class="sub" x="34" y="64">Regras anteriores rodam em modo Count para etiquetar tráfego suspeito; bloqueio centralizado na prioridade 99 (HTTP 403 JSON)</text>
+<g class="card" filter="url(#sh)">
+<rect x="34" y="155" width="125" height="86" rx="13" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+<text class="t" x="96.5" y="194.0" text-anchor="middle" fill="#1e3a8a">Tráfego</text>
+<text class="s" x="96.5" y="213.0" text-anchor="middle" fill="#1e3a8a">HTTP / HTTPS</text>
+</g>
+<rect x="190" y="95" width="735" height="250" rx="18" fill="#ffffffcc" stroke="#6366f1" stroke-width="1.6"/>
+<text class="grp-lbl" x="206" y="119">WEB ACL PIPELINE (PRIORIDADE 1 → 99)</text>
+<g class="card" filter="url(#sh)">
+<rect x="210" y="145" width="145" height="110" rx="13" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+<text class="t" x="282.5" y="173" text-anchor="middle" fill="#78350f">00-Country</text>
+<text class="s" x="282.5" y="194" text-anchor="middle" fill="#78350f">Prioridade: 1</text>
+<text class="s" x="282.5" y="212" text-anchor="middle" fill="#78350f">Ação: Count</text>
+<text class="s" x="282.5" y="230" text-anchor="middle" fill="#78350f">Geo != BR</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="380" y="145" width="185" height="110" rx="13" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
+<text class="t" x="472.5" y="173" text-anchor="middle" fill="#134e4a">5 Managed Rules</text>
+<text class="s" x="472.5" y="194" text-anchor="middle" fill="#134e4a">Prioridades: 2 a 6</text>
+<text class="s" x="472.5" y="212" text-anchor="middle" fill="#134e4a">Ação: Count</text>
+<text class="s" x="472.5" y="230" text-anchor="middle" fill="#134e4a">IP · SQLi · Bot · Common</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="590" y="145" width="155" height="110" rx="13" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+<text class="t" x="667.5" y="173" text-anchor="middle" fill="#312e81">98-Flagger</text>
+<text class="s" x="667.5" y="194" text-anchor="middle" fill="#312e81">Prioridade: 98</text>
+<text class="s" x="667.5" y="212" text-anchor="middle" fill="#312e81">Ação: Count</text>
+<text class="s" x="667.5" y="230" text-anchor="middle" fill="#312e81">Label custom</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="770" y="145" width="135" height="110" rx="13" fill="#fff1f2" stroke="#f43f5e" stroke-width="2"/>
+<text class="t" x="837.5" y="173" text-anchor="middle" fill="#881337">99-Block</text>
+<text class="s" x="837.5" y="194" text-anchor="middle" fill="#881337">Prioridade: 99</text>
+<text class="s" x="837.5" y="212" text-anchor="middle" fill="#881337">Ação: Block</text>
+<text class="s" x="837.5" y="230" text-anchor="middle" fill="#881337">HTTP 403 JSON</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="965" y="135" width="145" height="65" rx="13" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+<text class="t" x="1037.5" y="163.5" text-anchor="middle" fill="#065f46">ALB / EKS</text>
+<text class="s" x="1037.5" y="182.5" text-anchor="middle" fill="#065f46">Default: Allow</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="965" y="240" width="145" height="65" rx="13" fill="#fff1f2" stroke="#f43f5e" stroke-width="2"/>
+<text class="t" x="1037.5" y="268.5" text-anchor="middle" fill="#881337">403 Forbidden</text>
+<text class="s" x="1037.5" y="287.5" text-anchor="middle" fill="#881337">JSON Custom</text>
+</g>
+<path d="M 159,198 H 210" class="flow" stroke="#2563eb" marker-end="url(#arr-blue)"/>
+<path d="M 355,200 H 380" class="flow" stroke="#d97706" marker-end="url(#arr-amber)"/>
+<path d="M 565,200 H 590" class="flow" stroke="#6366f1" marker-end="url(#arr-indigo)"/>
+<path d="M 745,200 H 770" class="flow" stroke="#e11d48" marker-end="url(#arr-rose)"/>
+<path d="M 905,180 H 965" class="flow" stroke="#10b981" marker-end="url(#arr-emerald)"/>
+<path d="M 905,220 C 935,220 935,272 965,272" class="flow" stroke="#e11d48" marker-end="url(#arr-rose)"/>
+<g class="card" filter="url(#sh)">
+<rect x="34" y="380" width="480" height="120" rx="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text class="t" x="274.0" y="408" text-anchor="middle" fill="#1e293b">Amazon CloudWatch &amp; Custos</text>
+<text class="s" x="274.0" y="429" text-anchor="middle" fill="#1e293b">Métricas e Sampled Requests ativados em todas as regras</text>
+<text class="s" x="274.0" y="447" text-anchor="middle" fill="#1e293b">Web ACL: US$ 5/mês · Regra customizada: US$ 1/mês</text>
+<text class="s" x="274.0" y="465" text-anchor="middle" fill="#1e293b">AWS Managed Rules: sem taxa fixa (inclusas até 1.500 WCUs)</text>
+</g>
+<rect x="545" y="380" width="565" height="120" rx="18" fill="#ffffffcc" stroke="#10b981" stroke-width="1.6"/>
+<text class="grp-lbl" x="561" y="404">CAPACIDADE DA WEB ACL (LIMITE PADRÃO: 1.500 WCUS)</text>
+<rect x="570" y="422" width="515" height="20" rx="10" fill="#e2e8f0"/>
+<rect x="570" y="422" width="380" height="20" rx="10" fill="#10b981"/>
+<text class="s" x="570" y="464" text-anchor="start" fill="#065f46">Consumo típico (Managed + Custom) dentro dos 1.500 WCUs inclusos</text>
+<text class="s" x="570" y="484" text-anchor="start" fill="#64748b">Quota expansível até 5.000 WCUs sob solicitação (custo adicional)</text>
+<text class="hint" x="1116" y="526" text-anchor="end">Scroll: zoom · Arrastar: pan · Duplo-clique: reset</text>
+<script><![CDATA[
+(function(){
+  const svg = document.currentScript.ownerSVGElement;
+  if (!svg) return;
+  const orig = svg.getAttribute('viewBox').split(' ').map(Number);
+  let vb = [...orig], dragging = false, start = {x:0, y:0};
+  const setVB = () => svg.setAttribute('viewBox', vb.map(n => n.toFixed(1)).join(' '));
+  svg.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = svg.getBoundingClientRect();
+    const mx = (e.clientX - r.left) / r.width;
+    const my = (e.clientY - r.top) / r.height;
+    const f = e.deltaY > 0 ? 1.12 : 0.89;
+    const nw = Math.min(orig[2]*2.2, Math.max(orig[2]*0.3, vb[2]*f));
+    const nh = Math.min(orig[3]*2.2, Math.max(orig[3]*0.3, vb[3]*f));
+    vb[0] += (vb[2] - nw) * mx;
+    vb[1] += (vb[3] - nh) * my;
+    vb[2] = nw; vb[3] = nh;
+    setVB();
+  }, {passive: false});
+  svg.addEventListener('mousedown', e => { dragging = true; svg.classList.add('grabbing'); start = {x: e.clientX, y: e.clientY}; });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const r = svg.getBoundingClientRect();
+    vb[0] -= (e.clientX - start.x) * (vb[2] / r.width);
+    vb[1] -= (e.clientY - start.y) * (vb[3] / r.height);
+    start = {x: e.clientX, y: e.clientY};
+    setVB();
+  });
+  window.addEventListener('mouseup', () => { dragging = false; svg.classList.remove('grabbing'); });
+  svg.addEventListener('dblclick', () => { vb = [...orig]; setVB(); });
+})();
+]]></script>
+</svg>

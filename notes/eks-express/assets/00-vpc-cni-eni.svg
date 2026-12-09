@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" width="1080" height="480"><title>Amazon VPC CNI — IPs Diretos da VPC nos Pods</title><style>
+  svg { cursor: grab; user-select: none; }
+  svg.grabbing { cursor: grabbing; }
+  text { font-family: Inter, "DejaVu Sans", "Segoe UI", Arial, sans-serif; }
+  .h1 { font-size: 23px; font-weight: 700; fill: #0f172a; }
+  .sub { font-size: 13px; fill: #64748b; }
+  .grp-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; fill: #64748b; }
+  .t { font-size: 15px; font-weight: 700; }
+  .s { font-size: 12px; opacity: 0.85; }
+  .mono { font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 12px; }
+  .badge-t { font-size: 11px; font-weight: 700; }
+  .hint { font-size: 10.5px; fill: #94a3b8; }
+  .card { transition: filter 0.18s ease, transform 0.18s ease; }
+  .card:hover { filter: url(#sh-hover); }
+  .flow { fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-dasharray: 6 7; animation: fl 1.2s linear infinite; }
+  .solid { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+  @keyframes fl { to { stroke-dashoffset: -13; } }
+</style><defs>
+  <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.15" fill="#cbd5e1" opacity="0.65"/>
+  </pattern>
+  <filter id="sh" x="-8%" y="-10%" width="116%" height="128%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/>
+  </filter>
+  <filter id="sh-hover" x="-10%" y="-12%" width="120%" height="134%">
+    <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.14"/>
+  </filter>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+  </marker>
+  <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#10b981"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+  </marker>
+  <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6366f1"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+  </marker>
+  <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e11d48"/>
+  </marker>
+</defs>
+<rect width="1080" height="480" fill="#f8fafc"/>
+<rect width="1080" height="480" fill="url(#dots)"/>
+<text class="h1" x="34" y="42">Amazon VPC CNI — IPs Diretos da VPC nos Pods</text>
+<text class="sub" x="34" y="64">Sem rede overlay: cada Pod recebe um IP secundário real da ENI da instância EC2</text>
+<rect x="34" y="88" width="1012" height="355" rx="18" fill="#ffffffcc" stroke="#60a5fa" stroke-width="1.6"/>
+<text class="grp-lbl" x="50" y="112">AWS VPC · 10.0.0.0/24</text>
+<rect x="60" y="130" width="580" height="290" rx="18" fill="#ffffffcc" stroke="#10b981" stroke-width="1.6"/>
+<text class="grp-lbl" x="76" y="154">WORKER NODE EC2 (SUBNET PRIVADA)</text>
+<g class="card" filter="url(#sh)">
+<rect x="85" y="170" width="160" height="74" rx="13" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+<text class="t" x="165.0" y="203.0" text-anchor="middle" fill="#065f46">Pod A</text>
+<text class="s" x="165.0" y="222.0" text-anchor="middle" fill="#065f46">IP: 10.0.0.41</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="265" y="170" width="160" height="74" rx="13" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+<text class="t" x="345.0" y="203.0" text-anchor="middle" fill="#065f46">Pod B</text>
+<text class="s" x="345.0" y="222.0" text-anchor="middle" fill="#065f46">IP: 10.0.0.42</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="445" y="170" width="170" height="74" rx="13" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+<text class="t" x="530.0" y="203.0" text-anchor="middle" fill="#065f46">Pod C</text>
+<text class="s" x="530.0" y="222.0" text-anchor="middle" fill="#065f46">IP: 10.0.0.43</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="85" y="290" width="530" height="105" rx="13" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+<text class="t" x="350.0" y="318" text-anchor="middle" fill="#1e3a8a">Amazon VPC CNI · ENI Primária (eth0) + ENIs Secundárias</text>
+<text class="s" x="350.0" y="339" text-anchor="middle" fill="#1e3a8a">IP Primário do Node: 10.0.0.40  |  Pool de IPs Secundários: .41, .42, .43 ...</text>
+<text class="s" x="350.0" y="357" text-anchor="middle" fill="#1e3a8a">Atribui IPs diretamente da VPC aos Pods sem encapsulamento (VXLAN/overlay)</text>
+</g>
+<path d="M 165,244 V 290" class="flow" stroke="#10b981" marker-end="url(#arr-emerald)"/>
+<path d="M 345,244 V 290" class="flow" stroke="#10b981" marker-end="url(#arr-emerald)"/>
+<path d="M 530,244 V 290" class="flow" stroke="#10b981" marker-end="url(#arr-emerald)"/>
+<rect x="710" y="130" width="310" height="290" rx="18" fill="#ffffffcc" stroke="#94a3b8" stroke-width="1.6"/>
+<text class="grp-lbl" x="726" y="154">OUTROS RECURSOS NA VPC</text>
+<g class="card" filter="url(#sh)">
+<rect x="740" y="175" width="250" height="82" rx="13" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+<text class="t" x="865.0" y="212.0" text-anchor="middle" fill="#312e81">Amazon RDS</text>
+<text class="s" x="865.0" y="231.0" text-anchor="middle" fill="#312e81">Comunicação direta pelo IP do Pod</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="740" y="295" width="250" height="82" rx="13" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
+<text class="t" x="865.0" y="332.0" text-anchor="middle" fill="#134e4a">Instância EC2 / Serviço</text>
+<text class="s" x="865.0" y="351.0" text-anchor="middle" fill="#134e4a">Mesma tabela de rotas da VPC</text>
+</g>
+<path d="M 615,320 C 665,320 675,216 740,216" class="flow" stroke="#2563eb" marker-end="url(#arr-blue)"/>
+<rect x="626.3" y="236" width="97.4" height="20" rx="6" fill="#ffffff" stroke="#e2e8f0"/><text class="badge-t" x="675" y="250" text-anchor="middle" fill="#2563eb">IP real VPC</text>
+<path d="M 615,345 H 740" class="flow" stroke="#2563eb" marker-end="url(#arr-blue)"/>
+<text class="hint" x="1056" y="466" text-anchor="end">Scroll: zoom · Arrastar: pan · Duplo-clique: reset</text>
+<script><![CDATA[
+(function(){
+  const svg = document.currentScript.ownerSVGElement;
+  if (!svg) return;
+  const orig = svg.getAttribute('viewBox').split(' ').map(Number);
+  let vb = [...orig], dragging = false, start = {x:0, y:0};
+  const setVB = () => svg.setAttribute('viewBox', vb.map(n => n.toFixed(1)).join(' '));
+  svg.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = svg.getBoundingClientRect();
+    const mx = (e.clientX - r.left) / r.width;
+    const my = (e.clientY - r.top) / r.height;
+    const f = e.deltaY > 0 ? 1.12 : 0.89;
+    const nw = Math.min(orig[2]*2.2, Math.max(orig[2]*0.3, vb[2]*f));
+    const nh = Math.min(orig[3]*2.2, Math.max(orig[3]*0.3, vb[3]*f));
+    vb[0] += (vb[2] - nw) * mx;
+    vb[1] += (vb[3] - nh) * my;
+    vb[2] = nw; vb[3] = nh;
+    setVB();
+  }, {passive: false});
+  svg.addEventListener('mousedown', e => { dragging = true; svg.classList.add('grabbing'); start = {x: e.clientX, y: e.clientY}; });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const r = svg.getBoundingClientRect();
+    vb[0] -= (e.clientX - start.x) * (vb[2] / r.width);
+    vb[1] -= (e.clientY - start.y) * (vb[3] / r.height);
+    start = {x: e.clientX, y: e.clientY};
+    setVB();
+  });
+  window.addEventListener('mouseup', () => { dragging = false; svg.classList.remove('grabbing'); });
+  svg.addEventListener('dblclick', () => { vb = [...orig]; setVB(); });
+})();
+]]></script>
+</svg>

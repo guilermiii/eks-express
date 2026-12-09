@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 410" width="1080" height="410"><title>Fluxo de Tráfego: Cliente → ALB → Ingress → Service → Pods</title><style>
+  svg { cursor: grab; user-select: none; }
+  svg.grabbing { cursor: grabbing; }
+  text { font-family: Inter, "DejaVu Sans", "Segoe UI", Arial, sans-serif; }
+  .h1 { font-size: 23px; font-weight: 700; fill: #0f172a; }
+  .sub { font-size: 13px; fill: #64748b; }
+  .grp-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; fill: #64748b; }
+  .t { font-size: 15px; font-weight: 700; }
+  .s { font-size: 12px; opacity: 0.85; }
+  .mono { font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 12px; }
+  .badge-t { font-size: 11px; font-weight: 700; }
+  .hint { font-size: 10.5px; fill: #94a3b8; }
+  .card { transition: filter 0.18s ease, transform 0.18s ease; }
+  .card:hover { filter: url(#sh-hover); }
+  .flow { fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-dasharray: 6 7; animation: fl 1.2s linear infinite; }
+  .solid { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+  @keyframes fl { to { stroke-dashoffset: -13; } }
+</style><defs>
+  <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.15" fill="#cbd5e1" opacity="0.65"/>
+  </pattern>
+  <filter id="sh" x="-8%" y="-10%" width="116%" height="128%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/>
+  </filter>
+  <filter id="sh-hover" x="-10%" y="-12%" width="120%" height="134%">
+    <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.14"/>
+  </filter>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+  </marker>
+  <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#10b981"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
+  </marker>
+  <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6366f1"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
+  </marker>
+  <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e11d48"/>
+  </marker>
+</defs>
+<rect width="1080" height="410" fill="#f8fafc"/>
+<rect width="1080" height="410" fill="url(#dots)"/>
+<text class="h1" x="34" y="42">Fluxo de Tráfego: Cliente → ALB → Ingress → Service → Pods</text>
+<text class="sub" x="34" y="64">Como uma requisição externa alcança os containers dentro do cluster EKS</text>
+<g class="card" filter="url(#sh)">
+<rect x="38" y="175" width="130" height="74" rx="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text class="t" x="103.0" y="208.0" text-anchor="middle" fill="#1e293b">Client</text>
+<text class="s" x="103.0" y="227.0" text-anchor="middle" fill="#1e293b">HTTPS</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="215" y="168" width="195" height="88" rx="13" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+<text class="t" x="312.5" y="208.0" text-anchor="middle" fill="#065f46">ALB (AWS)</text>
+<text class="s" x="312.5" y="227.0" text-anchor="middle" fill="#065f46">Gerenciado pelo Ingress</text>
+</g>
+<rect x="460" y="100" width="585" height="255" rx="18" fill="#ffffffcc" stroke="#3b82f6" stroke-width="1.6"/>
+<text class="grp-lbl" x="476" y="124">CLUSTER AMAZON EKS</text>
+<g class="card" filter="url(#sh)">
+<rect x="490" y="175" width="135" height="74" rx="13" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+<text class="t" x="557.5" y="208.0" text-anchor="middle" fill="#1e3a8a">Ingress</text>
+<text class="s" x="557.5" y="227.0" text-anchor="middle" fill="#1e3a8a">Regras L7</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="685" y="175" width="135" height="74" rx="13" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+<text class="t" x="752.5" y="208.0" text-anchor="middle" fill="#312e81">Service</text>
+<text class="s" x="752.5" y="227.0" text-anchor="middle" fill="#312e81">ClusterIP / IP</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="885" y="135" width="130" height="62" rx="13" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
+<text class="t" x="950.0" y="162.0" text-anchor="middle" fill="#134e4a">Pod #1</text>
+<text class="s" x="950.0" y="181.0" text-anchor="middle" fill="#134e4a">App</text>
+</g>
+<g class="card" filter="url(#sh)">
+<rect x="885" y="232" width="130" height="62" rx="13" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
+<text class="t" x="950.0" y="259.0" text-anchor="middle" fill="#134e4a">Pod #2</text>
+<text class="s" x="950.0" y="278.0" text-anchor="middle" fill="#134e4a">App</text>
+</g>
+<path d="M 168,212 H 215" class="flow" stroke="#10b981" marker-end="url(#arr-emerald)"/>
+<path d="M 410,212 H 490" class="flow" stroke="#10b981" marker-end="url(#arr-emerald)"/>
+<path d="M 625,212 H 685" class="flow" stroke="#2563eb" marker-end="url(#arr-blue)"/>
+<rect x="632.2" y="182" width="45.6" height="20" rx="6" fill="#ffffff" stroke="#e2e8f0"/><text class="badge-t" x="655" y="196" text-anchor="middle" fill="#2563eb">rule</text>
+<path d="M 820,202 C 852,202 852,166 885,166" class="flow" stroke="#6366f1" marker-end="url(#arr-indigo)"/>
+<path d="M 820,222 C 852,222 852,263 885,263" class="flow" stroke="#6366f1" marker-end="url(#arr-indigo)"/>
+<text class="hint" x="1056" y="396" text-anchor="end">Scroll: zoom · Arrastar: pan · Duplo-clique: reset</text>
+<script><![CDATA[
+(function(){
+  const svg = document.currentScript.ownerSVGElement;
+  if (!svg) return;
+  const orig = svg.getAttribute('viewBox').split(' ').map(Number);
+  let vb = [...orig], dragging = false, start = {x:0, y:0};
+  const setVB = () => svg.setAttribute('viewBox', vb.map(n => n.toFixed(1)).join(' '));
+  svg.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = svg.getBoundingClientRect();
+    const mx = (e.clientX - r.left) / r.width;
+    const my = (e.clientY - r.top) / r.height;
+    const f = e.deltaY > 0 ? 1.12 : 0.89;
+    const nw = Math.min(orig[2]*2.2, Math.max(orig[2]*0.3, vb[2]*f));
+    const nh = Math.min(orig[3]*2.2, Math.max(orig[3]*0.3, vb[3]*f));
+    vb[0] += (vb[2] - nw) * mx;
+    vb[1] += (vb[3] - nh) * my;
+    vb[2] = nw; vb[3] = nh;
+    setVB();
+  }, {passive: false});
+  svg.addEventListener('mousedown', e => { dragging = true; svg.classList.add('grabbing'); start = {x: e.clientX, y: e.clientY}; });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const r = svg.getBoundingClientRect();
+    vb[0] -= (e.clientX - start.x) * (vb[2] / r.width);
+    vb[1] -= (e.clientY - start.y) * (vb[3] / r.height);
+    start = {x: e.clientX, y: e.clientY};
+    setVB();
+  });
+  window.addEventListener('mouseup', () => { dragging = false; svg.classList.remove('grabbing'); });
+  svg.addEventListener('dblclick', () => { vb = [...orig]; setVB(); });
+})();
+]]></script>
+</svg>
