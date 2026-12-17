@@ -1,123 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 410" width="1080" height="410"><title>Fluxo de Tráfego: Cliente → ALB → Ingress → Service → Pods</title><style>
-  svg { cursor: grab; user-select: none; }
-  svg.grabbing { cursor: grabbing; }
-  text { font-family: Inter, "DejaVu Sans", "Segoe UI", Arial, sans-serif; }
-  .h1 { font-size: 23px; font-weight: 700; fill: #0f172a; }
-  .sub { font-size: 13px; fill: #64748b; }
-  .grp-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; fill: #64748b; }
-  .t { font-size: 15px; font-weight: 700; }
-  .s { font-size: 12px; opacity: 0.85; }
-  .mono { font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 12px; }
-  .badge-t { font-size: 11px; font-weight: 700; }
-  .hint { font-size: 10.5px; fill: #94a3b8; }
-  .card { transition: filter 0.18s ease, transform 0.18s ease; }
-  .card:hover { filter: url(#sh-hover); }
-  .flow { fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-dasharray: 6 7; animation: fl 1.2s linear infinite; }
-  .solid { fill: none; stroke-width: 2.2; stroke-linecap: round; }
-  @keyframes fl { to { stroke-dashoffset: -13; } }
-</style><defs>
-  <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
-    <circle cx="2" cy="2" r="1.15" fill="#cbd5e1" opacity="0.65"/>
-  </pattern>
-  <filter id="sh" x="-8%" y="-10%" width="116%" height="128%">
-    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.07"/>
-  </filter>
-  <filter id="sh-hover" x="-10%" y="-12%" width="120%" height="134%">
-    <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.14"/>
-  </filter>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
-  </marker>
-  <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#10b981"/>
-  </marker>
-  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb"/>
-  </marker>
-  <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6366f1"/>
-  </marker>
-  <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706"/>
-  </marker>
-  <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e11d48"/>
-  </marker>
-</defs>
-<rect width="1080" height="410" fill="#f8fafc"/>
-<rect width="1080" height="410" fill="url(#dots)"/>
-<text class="h1" x="34" y="42">Fluxo de Tráfego: Cliente → ALB → Ingress → Service → Pods</text>
-<text class="sub" x="34" y="64">Como uma requisição externa alcança os containers dentro do cluster EKS</text>
-<g class="card" filter="url(#sh)">
-<rect x="38" y="175" width="130" height="74" rx="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-<text class="t" x="103.0" y="208.0" text-anchor="middle" fill="#1e293b">Client</text>
-<text class="s" x="103.0" y="227.0" text-anchor="middle" fill="#1e293b">HTTPS</text>
-</g>
-<g class="card" filter="url(#sh)">
-<rect x="215" y="168" width="195" height="88" rx="13" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-<text class="t" x="312.5" y="208.0" text-anchor="middle" fill="#065f46">ALB (AWS)</text>
-<text class="s" x="312.5" y="227.0" text-anchor="middle" fill="#065f46">Gerenciado pelo Ingress</text>
-</g>
-<rect x="460" y="100" width="585" height="255" rx="18" fill="#ffffffcc" stroke="#3b82f6" stroke-width="1.6"/>
-<text class="grp-lbl" x="476" y="124">CLUSTER AMAZON EKS</text>
-<g class="card" filter="url(#sh)">
-<rect x="490" y="175" width="135" height="74" rx="13" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-<text class="t" x="557.5" y="208.0" text-anchor="middle" fill="#1e3a8a">Ingress</text>
-<text class="s" x="557.5" y="227.0" text-anchor="middle" fill="#1e3a8a">Regras L7</text>
-</g>
-<g class="card" filter="url(#sh)">
-<rect x="685" y="175" width="135" height="74" rx="13" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
-<text class="t" x="752.5" y="208.0" text-anchor="middle" fill="#312e81">Service</text>
-<text class="s" x="752.5" y="227.0" text-anchor="middle" fill="#312e81">ClusterIP / IP</text>
-</g>
-<g class="card" filter="url(#sh)">
-<rect x="885" y="135" width="130" height="62" rx="13" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
-<text class="t" x="950.0" y="162.0" text-anchor="middle" fill="#134e4a">Pod #1</text>
-<text class="s" x="950.0" y="181.0" text-anchor="middle" fill="#134e4a">App</text>
-</g>
-<g class="card" filter="url(#sh)">
-<rect x="885" y="232" width="130" height="62" rx="13" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
-<text class="t" x="950.0" y="259.0" text-anchor="middle" fill="#134e4a">Pod #2</text>
-<text class="s" x="950.0" y="278.0" text-anchor="middle" fill="#134e4a">App</text>
-</g>
-<path d="M 168,212 H 215" class="flow" stroke="#10b981" marker-end="url(#arr-emerald)"/>
-<path d="M 410,212 H 490" class="flow" stroke="#10b981" marker-end="url(#arr-emerald)"/>
-<path d="M 625,212 H 685" class="flow" stroke="#2563eb" marker-end="url(#arr-blue)"/>
-<rect x="632.2" y="182" width="45.6" height="20" rx="6" fill="#ffffff" stroke="#e2e8f0"/><text class="badge-t" x="655" y="196" text-anchor="middle" fill="#2563eb">rule</text>
-<path d="M 820,202 C 852,202 852,166 885,166" class="flow" stroke="#6366f1" marker-end="url(#arr-indigo)"/>
-<path d="M 820,222 C 852,222 852,263 885,263" class="flow" stroke="#6366f1" marker-end="url(#arr-indigo)"/>
-<text class="hint" x="1056" y="396" text-anchor="end">Scroll: zoom · Arrastar: pan · Duplo-clique: reset</text>
-<script><![CDATA[
-(function(){
-  const svg = document.currentScript.ownerSVGElement;
-  if (!svg) return;
-  const orig = svg.getAttribute('viewBox').split(' ').map(Number);
-  let vb = [...orig], dragging = false, start = {x:0, y:0};
-  const setVB = () => svg.setAttribute('viewBox', vb.map(n => n.toFixed(1)).join(' '));
-  svg.addEventListener('wheel', e => {
-    e.preventDefault();
-    const r = svg.getBoundingClientRect();
-    const mx = (e.clientX - r.left) / r.width;
-    const my = (e.clientY - r.top) / r.height;
-    const f = e.deltaY > 0 ? 1.12 : 0.89;
-    const nw = Math.min(orig[2]*2.2, Math.max(orig[2]*0.3, vb[2]*f));
-    const nh = Math.min(orig[3]*2.2, Math.max(orig[3]*0.3, vb[3]*f));
-    vb[0] += (vb[2] - nw) * mx;
-    vb[1] += (vb[3] - nh) * my;
-    vb[2] = nw; vb[3] = nh;
-    setVB();
-  }, {passive: false});
-  svg.addEventListener('mousedown', e => { dragging = true; svg.classList.add('grabbing'); start = {x: e.clientX, y: e.clientY}; });
-  window.addEventListener('mousemove', e => {
-    if (!dragging) return;
-    const r = svg.getBoundingClientRect();
-    vb[0] -= (e.clientX - start.x) * (vb[2] / r.width);
-    vb[1] -= (e.clientY - start.y) * (vb[3] / r.height);
-    start = {x: e.clientX, y: e.clientY};
-    setVB();
-  });
-  window.addEventListener('mouseup', () => { dragging = false; svg.classList.remove('grabbing'); });
-  svg.addEventListener('dblclick', () => { vb = [...orig]; setVB(); });
-})();
-]]></script>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Fluxo de Tráfego: Cliente, ALB, Ingress, Service e Pods">
+  <defs>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.05" fill="#DFDCD2"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .h1 { font-family: 'Segoe Print', 'Comic Sans MS', 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; font-size: 27px; fill: #1E293B; }
+    .h2 { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 15px; fill: #64748B; }
+    .pill { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 13.5px; }
+    .node-title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 17px; fill: #1E293B; }
+    .node-title-sm { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 15px; fill: #1E293B; }
+    .node-sub { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 13.5px; fill: #475569; }
+    .edge { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 12.5px; fill: #475569; }
+  </style>
+
+  <rect width="1280" height="800" fill="#FDFCF8"/>
+  <rect width="1280" height="800" fill="url(#dotGrid)"/>
+
+  <text x="56" y="62" class="h1">Fluxo de Tráfego — Client → ALB → Ingress → Pods</text>
+  <text x="56" y="92" class="h2">Como uma requisição HTTPS externa atravessa a borda AWS e alcança os containers no EKS</text>
+  <path d="M 56.0 70.5 C 178.5 68.7, 301.0 70.0, 405.8 69.2" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="56.6" y="168.1" width="300" height="444" rx="18" fill="#E0F2FE" fill-opacity="0.58" stroke="none"/>
+  <path d="M 73.3 167.7 Q 205.3 168.9, 337.7 167.4 Q 355.4 167.3, 355.2 185.3 Q 355.2 389.8, 356.8 593.3 Q 355.6 611.6, 337.5 612.7 Q 205.9 611.8, 73.7 612.9 Q 55.9 611.9, 56.1 594.3 Q 56.5 390.6, 56.2 185.8 Q 55.8 168.1, 73.5 167.2" fill="none" stroke="#0284C7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 73.4 168.0 Q 205.8 168.7, 338.0 167.9 Q 356.0 168.5, 356.7 186.3 Q 355.0 390.3, 355.6 593.4 Q 355.4 611.6, 337.9 612.2 Q 205.7 613.0, 74.0 612.3 Q 55.6 612.3, 55.7 593.9 Q 54.8 390.1, 56.3 186.1 Q 55.5 167.9, 73.6 168.6" fill="none" stroke="#0284C7" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="73.7" y="152.7" width="172" height="32" rx="16" fill="#BAE6FD" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_74_152_172_32_851"><rect x="74" y="152" width="172" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_74_152_172_32_851)"><line x1="42.1" y1="188.0" x2="65.9" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="53.1" y1="188.0" x2="76.9" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="64.7" y1="188.0" x2="87.3" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="74.1" y1="188.0" x2="99.9" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="86.3" y1="188.0" x2="109.7" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="97.3" y1="188.0" x2="120.7" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="107.5" y1="188.0" x2="132.5" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="119.7" y1="188.0" x2="142.3" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="130.0" y1="188.0" x2="154.0" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="141.9" y1="188.0" x2="164.1" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="152.0" y1="188.0" x2="176.0" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="162.3" y1="188.0" x2="187.7" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="174.9" y1="188.0" x2="197.1" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="184.8" y1="188.0" x2="209.2" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="195.9" y1="188.0" x2="220.1" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="206.9" y1="188.0" x2="231.1" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="218.0" y1="188.0" x2="242.0" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="228.2" y1="188.0" x2="253.8" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="239.6" y1="188.0" x2="264.4" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="251.4" y1="188.0" x2="274.6" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="261.5" y1="188.0" x2="286.5" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="273.7" y1="188.0" x2="296.3" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 89.6 151.8 Q 159.6 151.7, 229.4 152.0 Q 246.5 152.2, 246.1 168.4 Q 245.0 167.6, 245.9 168.4 Q 246.3 183.5, 229.9 183.9 Q 159.9 184.5, 89.5 183.5 Q 73.8 183.8, 73.8 168.6 Q 73.5 168.3, 73.3 167.8 Q 74.1 152.4, 90.1 152.5" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 89.6 151.6 Q 160.0 152.5, 230.0 151.9 Q 245.6 151.8, 246.3 168.2 Q 245.6 167.8, 245.5 167.6 Q 246.0 184.2, 230.1 184.5 Q 160.0 183.3, 89.7 184.0 Q 74.3 183.6, 74.0 167.8 Q 74.1 167.6, 73.5 167.6 Q 73.6 151.6, 90.5 151.8" fill="none" stroke="#0284C7" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="160.0" y="173.0" text-anchor="middle" class="pill" fill="#0369A1">Entrada Externa</text>
+  <rect x="81.3" y="231.9" width="248" height="128" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 95.9 232.2 Q 205.5 233.1, 315.6 232.4 Q 330.4 231.8, 329.3 246.5 Q 328.8 295.7, 329.4 346.4 Q 330.6 360.2, 316.1 359.5 Q 206.3 359.1, 96.4 360.6 Q 81.4 359.9, 81.3 346.8 Q 83.2 296.1, 82.7 246.0 Q 82.3 232.2, 96.0 232.6" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 95.5 232.5 Q 205.7 232.8, 316.3 231.5 Q 330.2 231.6, 329.4 246.3 Q 330.4 296.2, 329.6 345.7 Q 330.2 360.0, 316.1 360.4 Q 206.4 359.5, 95.8 360.0 Q 81.8 359.7, 82.5 345.6 Q 82.4 295.9, 82.5 245.8 Q 82.1 231.7, 95.8 232.2" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="206.0" y="288.5" text-anchor="middle" class="node-title">Client (Browser / API)</text>
+  <text x="206.0" y="313.5" text-anchor="middle" class="node-sub">Requisição HTTPS :443</text>
+  <path d="M 205.6 361.7 C 204.9 384.4, 206.5 406.8, 205.8 426.6" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 205.6 362.2 C 206.8 384.4, 205.4 406.8, 206.3 426.2" fill="none" stroke="#475569" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <path d="M 206.1 426.1 C 203.7 422.3, 201.8 417.9, 199.6 414.1" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 205.7 426.3 C 207.9 422.3, 210.3 418.0, 211.9 414.4" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="176.7" y="381.8" width="60" height="24" rx="8" fill="#FDFCF8" fill-opacity="1" stroke="none"/>
+  <path d="M 184.4 381.8 Q 206.2 381.9, 227.5 382.1 Q 236.3 381.9, 235.9 390.3 Q 235.3 394.3, 236.0 398.2 Q 236.3 406.2, 227.8 406.5 Q 205.9 405.7, 184.3 405.9 Q 176.3 405.7, 175.5 397.7 Q 175.6 394.3, 175.5 389.5 Q 176.2 381.7, 183.5 381.6" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 184.0 381.7 Q 206.2 381.4, 228.4 381.9 Q 235.9 381.7, 236.1 390.2 Q 236.1 394.0, 235.7 397.8 Q 236.0 406.1, 227.8 406.1 Q 206.2 405.6, 184.4 406.4 Q 175.7 405.9, 176.0 398.1 Q 175.4 393.9, 176.4 389.7 Q 176.3 382.1, 184.2 381.7" fill="none" stroke="#94A3B8" stroke-width="0.94" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="206.0" y="398.0" text-anchor="middle" class="edge">HTTPS</text>
+  <rect x="82.6" y="431.4" width="248" height="136" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 96.6 431.2 Q 205.7 432.2, 315.6 431.6 Q 329.9 432.2, 329.2 446.3 Q 331.3 499.9, 329.1 553.8 Q 330.0 567.7, 315.4 568.7 Q 206.4 568.7, 95.8 568.5 Q 81.9 567.6, 81.6 554.0 Q 81.9 500.1, 82.0 446.4 Q 81.4 431.5, 95.5 432.6" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 96.5 431.4 Q 205.6 433.0, 316.5 431.6 Q 330.2 431.9, 330.2 445.9 Q 330.5 499.7, 330.0 554.3 Q 330.4 567.5, 315.9 567.6 Q 206.1 567.1, 96.5 568.2 Q 81.6 567.8, 81.3 553.6 Q 82.9 500.2, 82.4 446.5 Q 81.6 432.2, 96.5 431.7" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="206.0" y="480.0" text-anchor="middle" class="node-title">ALB (AWS)</text>
+  <text x="206.0" y="505.0" text-anchor="middle" class="node-sub">Gerenciado pelo Ingress</text>
+  <text x="206.0" y="530.0" text-anchor="middle" class="node-sub">Terminação TLS + WAF</text>
+  <rect x="431.3" y="168.2" width="368" height="444" rx="18" fill="#FEF9C3" fill-opacity="0.58" stroke="none"/>
+  <path d="M 450.4 168.8 Q 615.9 169.4, 781.9 167.6 Q 800.2 167.6, 799.3 185.9 Q 801.0 389.9, 800.6 594.7 Q 799.8 612.3, 782.8 612.6 Q 615.8 611.6, 449.7 612.9 Q 432.6 611.8, 431.1 594.0 Q 431.3 389.4, 432.5 185.3 Q 431.3 168.0, 449.9 169.0" fill="none" stroke="#CA8A04" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 450.7 168.4 Q 616.2 168.4, 781.8 167.4 Q 800.6 167.7, 799.2 185.4 Q 799.2 390.4, 799.4 593.7 Q 799.7 612.4, 781.5 612.2 Q 616.1 612.1, 449.5 612.5 Q 431.7 612.4, 432.3 593.9 Q 430.8 390.5, 432.7 185.3 Q 431.5 167.9, 450.5 168.4" fill="none" stroke="#CA8A04" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="450.7" y="151.5" width="224" height="32" rx="16" fill="#FDE68A" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_450_152_224_32_486"><rect x="450" y="152" width="224" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_450_152_224_32_486)"><line x1="417.5" y1="188.0" x2="442.5" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="429.9" y1="188.0" x2="452.1" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="439.8" y1="188.0" x2="464.2" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="451.2" y1="188.0" x2="474.8" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="461.6" y1="188.0" x2="486.4" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="473.7" y1="188.0" x2="496.3" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="483.7" y1="188.0" x2="508.3" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="494.0" y1="188.0" x2="520.0" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="505.4" y1="188.0" x2="530.6" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="517.6" y1="188.0" x2="540.4" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="528.6" y1="188.0" x2="551.4" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="538.7" y1="188.0" x2="563.3" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="550.4" y1="188.0" x2="573.6" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="561.6" y1="188.0" x2="584.4" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="571.5" y1="188.0" x2="596.5" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="582.8" y1="188.0" x2="607.2" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="594.6" y1="188.0" x2="617.4" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="604.7" y1="188.0" x2="629.3" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="617.0" y1="188.0" x2="639.0" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="627.7" y1="188.0" x2="650.3" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="638.2" y1="188.0" x2="661.8" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="648.9" y1="188.0" x2="673.1" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="660.8" y1="188.0" x2="683.2" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="671.9" y1="188.0" x2="694.1" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="682.3" y1="188.0" x2="705.7" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="692.9" y1="188.0" x2="717.1" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="704.8" y1="188.0" x2="727.2" y2="148.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 465.4 152.0 Q 561.6 151.8, 658.2 151.6 Q 673.8 152.4, 674.2 167.5 Q 674.1 167.6, 674.5 168.2 Q 673.6 184.5, 658.4 183.6 Q 562.0 183.3, 466.3 183.5 Q 450.0 184.1, 449.8 167.9 Q 449.9 168.4, 449.7 168.0 Q 449.9 151.5, 466.1 151.9" fill="none" stroke="#CA8A04" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 466.1 151.5 Q 562.2 151.9, 658.3 152.1 Q 674.3 151.7, 673.7 167.9 Q 674.8 168.3, 673.9 168.3 Q 674.4 184.1, 658.3 183.6 Q 561.9 184.6, 465.7 183.6 Q 449.6 184.0, 450.0 168.1 Q 450.7 168.3, 449.5 167.9 Q 450.1 152.3, 465.5 151.5" fill="none" stroke="#CA8A04" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="562.0" y="173.0" text-anchor="middle" class="pill" fill="#854D0E">Roteamento K8s (EKS)</text>
+  <rect x="457.9" y="232.8" width="316" height="130" rx="14" fill="#FFFBEB" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_458_232_316_130_248"><rect x="458" y="232" width="316" height="130" rx="14"/></clipPath>
+  <g clip-path="url(#clip_458_232_316_130_248)"><line x1="327.1" y1="366.0" x2="426.4" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="338.9" y1="366.0" x2="436.6" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="349.2" y1="366.0" x2="448.3" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="361.0" y1="366.0" x2="458.5" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="371.3" y1="366.0" x2="470.2" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="383.7" y1="366.0" x2="479.8" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="393.7" y1="366.0" x2="491.8" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="404.7" y1="366.0" x2="502.8" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="415.0" y1="366.0" x2="514.5" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="427.8" y1="366.0" x2="523.7" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="438.0" y1="366.0" x2="535.5" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="448.5" y1="366.0" x2="547.0" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="459.7" y1="366.0" x2="557.8" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="470.3" y1="366.0" x2="569.2" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="481.6" y1="366.0" x2="579.9" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="493.0" y1="366.0" x2="590.5" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="503.2" y1="366.0" x2="602.3" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="514.8" y1="366.0" x2="612.7" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="526.8" y1="366.0" x2="622.7" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="536.1" y1="366.0" x2="635.4" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="547.4" y1="366.0" x2="646.1" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="559.9" y1="366.0" x2="655.6" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="570.0" y1="366.0" x2="667.5" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="580.4" y1="366.0" x2="679.1" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="591.9" y1="366.0" x2="689.6" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="602.7" y1="366.0" x2="700.8" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="614.8" y1="366.0" x2="710.7" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="625.0" y1="366.0" x2="722.5" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="636.4" y1="366.0" x2="733.1" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="646.8" y1="366.0" x2="744.7" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="657.2" y1="366.0" x2="756.3" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="668.0" y1="366.0" x2="767.5" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="680.7" y1="366.0" x2="776.8" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="691.6" y1="366.0" x2="787.9" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="701.7" y1="366.0" x2="799.8" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="712.9" y1="366.0" x2="810.6" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="724.1" y1="366.0" x2="821.4" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="735.0" y1="366.0" x2="832.5" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="745.9" y1="366.0" x2="843.6" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="757.1" y1="366.0" x2="854.4" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="767.1" y1="366.0" x2="866.4" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="779.6" y1="366.0" x2="875.9" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="789.3" y1="366.0" x2="888.2" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="800.2" y1="366.0" x2="899.3" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="811.4" y1="366.0" x2="910.1" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="822.8" y1="366.0" x2="920.7" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="834.9" y1="366.0" x2="930.6" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="844.7" y1="366.0" x2="942.8" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="855.0" y1="366.0" x2="954.5" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="867.7" y1="366.0" x2="963.8" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="877.0" y1="366.0" x2="976.5" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="889.9" y1="366.0" x2="985.6" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="900.9" y1="366.0" x2="996.6" y2="228.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 471.5 232.5 Q 615.5 230.8, 760.2 231.9 Q 774.5 232.6, 774.8 246.6 Q 774.8 297.3, 773.6 348.1 Q 774.2 361.7, 760.3 362.5 Q 616.3 361.8, 472.4 361.9 Q 457.8 362.1, 457.7 347.3 Q 457.5 297.5, 457.6 245.4 Q 458.0 232.1, 472.1 232.0" fill="none" stroke="#B45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 471.6 231.9 Q 615.6 232.3, 759.8 232.0 Q 774.5 232.1, 774.5 246.4 Q 774.2 297.1, 773.9 347.9 Q 774.5 362.4, 760.2 362.2 Q 616.2 362.4, 472.3 361.6 Q 457.8 361.7, 458.0 348.4 Q 457.0 296.9, 458.4 246.2 Q 457.6 231.8, 471.9 231.8" fill="none" stroke="#B45309" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="616.0" y="277.0" text-anchor="middle" class="node-title">Ingress (Regras L7)</text>
+  <text x="616.0" y="302.0" text-anchor="middle" class="node-sub">Avalia Host e Path (/order, /)</text>
+  <text x="616.0" y="327.0" text-anchor="middle" class="node-sub">Seleciona backend Service</text>
+  <path d="M 616.3 364.6 C 616.4 385.7, 614.8 407.4, 615.8 425.8" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 616.3 364.3 C 615.7 385.7, 615.4 407.4, 616.3 426.0" fill="none" stroke="#475569" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <path d="M 615.6 425.9 C 613.3 421.9, 611.6 417.9, 609.9 414.4" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 616.1 425.9 C 618.0 421.8, 620.5 418.0, 622.1 414.3" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="588.5" y="384.4" width="56" height="24" rx="8" fill="#FDFCF8" fill-opacity="1" stroke="none"/>
+  <path d="M 596.3 383.9 Q 616.2 384.0, 636.1 383.8 Q 643.8 384.4, 643.5 392.1 Q 643.3 395.7, 643.7 400.5 Q 643.9 408.3, 636.2 407.9 Q 616.2 407.6, 596.0 407.9 Q 587.6 408.2, 587.7 400.1 Q 588.3 395.7, 587.7 391.6 Q 588.1 383.7, 596.1 384.3" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 595.7 383.7 Q 616.2 383.8, 636.3 384.0 Q 643.9 384.3, 644.2 391.8 Q 644.4 395.8, 644.3 399.7 Q 644.3 408.2, 636.0 407.6 Q 616.0 408.1, 595.9 407.7 Q 588.0 407.8, 587.6 399.8 Q 587.9 396.1, 587.9 392.2 Q 587.9 383.7, 596.1 384.1" fill="none" stroke="#94A3B8" stroke-width="0.94" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="616.0" y="400.0" text-anchor="middle" class="edge">rule</text>
+  <rect x="457.4" y="432.1" width="316" height="136" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 472.0 432.8 Q 616.1 431.8, 760.0 432.5 Q 773.3 431.9, 773.9 446.0 Q 773.1 500.5, 774.5 553.3 Q 773.4 568.6, 760.7 568.9 Q 616.0 566.9, 471.4 567.9 Q 457.7 567.9, 457.3 554.7 Q 459.2 500.5, 457.2 445.5 Q 458.1 431.3, 472.1 431.2" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 472.3 432.5 Q 616.4 431.2, 760.6 431.4 Q 773.7 431.9, 774.0 445.4 Q 773.4 499.7, 773.5 554.3 Q 774.4 568.4, 760.1 567.7 Q 616.4 567.8, 472.2 568.4 Q 457.9 567.6, 457.5 554.0 Q 458.1 499.6, 457.9 445.5 Q 458.2 432.3, 472.2 432.6" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="616.0" y="480.0" text-anchor="middle" class="node-title">Service (ClusterIP / IP)</text>
+  <text x="616.0" y="505.0" text-anchor="middle" class="node-sub">Abstrai endpoints dos Pods</text>
+  <text x="616.0" y="530.0" text-anchor="middle" class="node-sub">Balanceamento interno</text>
+  <rect x="876.7" y="168.7" width="348" height="444" rx="18" fill="#DCFCE7" fill-opacity="0.58" stroke="none"/>
+  <path d="M 893.3 167.6 Q 1050.3 167.3, 1206.8 168.6 Q 1224.6 168.0, 1224.1 185.3 Q 1223.2 390.1, 1223.0 594.5 Q 1224.1 612.3, 1206.5 612.2 Q 1050.4 613.4, 894.6 611.4 Q 876.8 611.2, 875.0 593.2 Q 874.9 390.1, 876.3 186.2 Q 875.5 168.1, 893.9 167.0" fill="none" stroke="#16A34A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 894.1 167.2 Q 1049.5 167.6, 1205.6 167.9 Q 1224.5 168.6, 1223.5 185.4 Q 1224.1 389.5, 1224.1 594.0 Q 1223.8 611.4, 1206.7 611.8 Q 1050.3 612.3, 893.4 612.8 Q 876.1 612.4, 876.4 594.4 Q 876.0 390.3, 875.8 186.1 Q 876.2 167.7, 894.1 167.7" fill="none" stroke="#16A34A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="893.7" y="151.2" width="192" height="32" rx="16" fill="#BBF7D0" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_894_152_192_32_311"><rect x="894" y="152" width="192" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_894_152_192_32_311)"><line x1="861.6" y1="188.0" x2="886.4" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="873.1" y1="188.0" x2="896.9" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="884.0" y1="188.0" x2="908.0" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="896.0" y1="188.0" x2="918.0" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="906.9" y1="188.0" x2="929.1" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="916.5" y1="188.0" x2="941.5" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="928.1" y1="188.0" x2="951.9" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="939.1" y1="188.0" x2="962.9" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="950.3" y1="188.0" x2="973.7" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="961.6" y1="188.0" x2="984.4" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="971.4" y1="188.0" x2="996.6" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="982.7" y1="188.0" x2="1007.3" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="993.3" y1="188.0" x2="1018.7" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1005.7" y1="188.0" x2="1028.3" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1015.3" y1="188.0" x2="1040.7" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1026.7" y1="188.0" x2="1051.3" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1037.4" y1="188.0" x2="1062.6" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1049.0" y1="188.0" x2="1073.0" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1059.5" y1="188.0" x2="1084.5" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1071.1" y1="188.0" x2="1094.9" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1083.0" y1="188.0" x2="1105.0" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1092.9" y1="188.0" x2="1117.1" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1104.9" y1="188.0" x2="1127.1" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1115.3" y1="188.0" x2="1138.7" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 909.8 152.2 Q 990.1 152.0, 1070.4 152.2 Q 1086.2 152.2, 1085.7 167.8 Q 1085.9 167.7, 1086.4 167.8 Q 1085.6 184.0, 1070.1 184.3 Q 989.9 184.9, 909.4 183.9 Q 893.6 184.0, 893.6 168.2 Q 893.0 168.2, 894.6 168.6 Q 893.9 152.1, 910.2 151.5" fill="none" stroke="#16A34A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 909.9 152.4 Q 989.7 151.3, 1070.1 151.5 Q 1086.0 152.4, 1086.4 167.6 Q 1086.6 167.9, 1086.0 168.2 Q 1086.2 184.0, 1069.8 184.3 Q 990.1 183.8, 910.4 184.0 Q 894.2 184.2, 894.4 167.6 Q 893.5 167.7, 893.8 167.9 Q 893.6 151.7, 910.2 152.1" fill="none" stroke="#16A34A" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="990.0" y="173.0" text-anchor="middle" class="pill" fill="#166534">Workloads (Pods)</text>
+  <rect x="904.0" y="242.0" width="292" height="132" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 918.1 242.4 Q 1050.6 241.0, 1182.3 241.4 Q 1196.6 241.6, 1196.8 255.4 Q 1195.0 308.2, 1196.7 359.3 Q 1195.8 373.4, 1182.0 373.8 Q 1050.2 373.8, 917.5 374.6 Q 903.3 373.5, 904.4 359.3 Q 903.8 307.8, 904.6 256.1 Q 904.5 242.6, 917.7 242.4" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 917.5 241.9 Q 1050.1 242.2, 1182.0 241.4 Q 1195.9 242.4, 1195.4 256.1 Q 1196.0 307.6, 1195.6 360.1 Q 1195.7 374.4, 1182.1 374.5 Q 1050.2 373.2, 918.6 374.5 Q 904.2 374.0, 903.6 359.7 Q 903.0 308.2, 904.3 255.7 Q 904.2 241.9, 918.0 241.8" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="1050.0" y="288.0" text-anchor="middle" class="node-title">Pod #1 • App</text>
+  <text x="1050.0" y="313.0" text-anchor="middle" class="node-sub">Container em subnet privada</text>
+  <text x="1050.0" y="338.0" text-anchor="middle" class="node-sub">IP direto da VPC</text>
+  <rect x="904.5" y="428.2" width="292" height="132" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 918.7 427.4 Q 1049.8 426.8, 1181.8 428.3 Q 1196.0 428.2, 1196.4 442.5 Q 1196.7 493.8, 1196.5 545.7 Q 1196.3 559.8, 1181.2 560.6 Q 1050.5 561.1, 918.7 560.4 Q 903.5 559.6, 903.7 546.3 Q 903.5 493.7, 903.3 442.4 Q 904.1 427.8, 917.8 427.6" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 918.0 428.5 Q 1050.0 427.0, 1182.2 428.3 Q 1196.0 428.4, 1195.5 442.0 Q 1196.8 493.6, 1195.9 545.8 Q 1195.9 559.7, 1181.8 560.5 Q 1049.6 559.4, 917.8 560.3 Q 903.9 560.4, 904.4 545.4 Q 904.0 493.8, 904.3 442.3 Q 904.0 427.8, 917.6 427.6" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="1050.0" y="474.0" text-anchor="middle" class="node-title">Pod #2 • App</text>
+  <text x="1050.0" y="499.0" text-anchor="middle" class="node-sub">Container em subnet privada</text>
+  <text x="1050.0" y="524.0" text-anchor="middle" class="node-sub">Alta disponibilidade Multi-AZ</text>
+  <path d="M 334.5 500.1 C 391.0 498.5, 395.3 294.7, 452.4 296.3" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" opacity="0.92"/>
+  <path d="M 333.6 500.0 C 391.1 499.7, 396.8 295.6, 451.9 295.9" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 451.8 296.2 C 447.9 298.5, 443.7 300.8, 440.8 302.1" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 452.3 296.4 C 447.7 293.3, 444.0 292.5, 440.4 289.8" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 778.2 500.5 C 838.2 500.7, 841.1 307.8, 898.3 308.1" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" opacity="0.92"/>
+  <path d="M 777.6 500.4 C 837.0 500.4, 841.2 308.0, 898.1 308.2" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 898.2 307.9 C 894.1 309.5, 890.2 312.0, 886.2 313.7" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 897.6 308.1 C 894.3 306.5, 890.2 303.8, 886.3 301.7" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 777.4 500.6 C 820.0 499.4, 862.0 500.0, 898.0 499.6" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 778.4 499.5 C 820.0 500.8, 862.0 500.9, 897.6 499.8" fill="none" stroke="#475569" stroke-width="1.64" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <path d="M 898.3 500.1 C 893.9 501.6, 889.8 503.7, 886.7 506.0" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 897.6 500.2 C 894.3 497.5, 890.1 495.3, 886.2 493.7" fill="none" stroke="#475569" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="56.3" y="663.2" width="1168" height="92" rx="18" fill="#EDE9FE" fill-opacity="0.58" stroke="none"/>
+  <path d="M 73.8 664.5 Q 639.9 663.0, 1206.4 663.3 Q 1223.7 663.9, 1224.4 681.2 Q 1224.4 709.8, 1223.3 737.4 Q 1223.5 755.6, 1206.3 756.0 Q 639.4 757.3, 74.4 755.1 Q 55.6 756.1, 55.5 738.5 Q 55.1 709.9, 55.8 681.9 Q 55.2 663.5, 74.1 663.7" fill="none" stroke="#7C3AED" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 74.7 663.8 Q 639.7 663.0, 1206.5 664.4 Q 1224.5 663.5, 1224.8 681.8 Q 1224.9 709.5, 1224.7 738.6 Q 1223.7 756.5, 1206.4 756.1 Q 639.9 756.0, 73.4 756.5 Q 56.0 756.0, 56.0 738.6 Q 56.9 710.4, 55.5 682.2 Q 55.6 664.2, 74.7 663.5" fill="none" stroke="#7C3AED" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="73.7" y="647.8" width="180" height="32" rx="16" fill="#DDD6FE" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_74_648_180_32_713"><rect x="74" y="648" width="180" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_74_648_180_32_713)"><line x1="42.4" y1="684.0" x2="65.6" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="53.1" y1="684.0" x2="76.9" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="64.4" y1="684.0" x2="87.6" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="75.5" y1="684.0" x2="98.5" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="86.0" y1="684.0" x2="110.0" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="97.7" y1="684.0" x2="120.3" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="108.5" y1="684.0" x2="131.5" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="119.9" y1="684.0" x2="142.1" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="131.0" y1="684.0" x2="153.0" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="140.8" y1="684.0" x2="165.2" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="151.9" y1="684.0" x2="176.1" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="163.4" y1="684.0" x2="186.6" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="174.3" y1="684.0" x2="197.7" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="184.7" y1="684.0" x2="209.3" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="195.2" y1="684.0" x2="220.8" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="207.5" y1="684.0" x2="230.5" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="218.8" y1="684.0" x2="241.2" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="228.1" y1="684.0" x2="253.9" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="240.5" y1="684.0" x2="263.5" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="251.0" y1="684.0" x2="275.0" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="262.3" y1="684.0" x2="285.7" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="272.1" y1="684.0" x2="297.9" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="283.3" y1="684.0" x2="308.7" y2="644.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 90.2 647.5 Q 163.7 649.0, 238.1 648.4 Q 254.3 648.2, 253.8 663.5 Q 254.6 664.4, 254.2 663.5 Q 254.3 680.4, 238.6 680.4 Q 163.9 679.5, 89.9 679.3 Q 73.8 680.1, 73.9 664.1 Q 73.4 663.9, 74.5 664.0 Q 74.1 647.9, 90.4 648.0" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 90.4 647.6 Q 164.1 648.2, 238.5 648.0 Q 254.0 648.4, 254.3 664.4 Q 253.6 663.7, 254.1 663.8 Q 254.2 680.3, 237.8 680.1 Q 163.8 679.2, 90.0 680.5 Q 73.8 680.3, 74.1 664.2 Q 74.3 663.9, 74.2 664.0 Q 74.2 648.2, 90.4 648.4" fill="none" stroke="#7C3AED" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="164.0" y="669.0" text-anchor="middle" class="pill" fill="#5B21B6">Caminho de Dados</text>
+  <text x="640.0" y="722.0" text-anchor="middle" class="node-sub">Client (HTTPS)  →  ALB (L7 + WAF)  →  Ingress Rules  →  Service  →  Pods privados (VPC CNI)</text>
 </svg>
